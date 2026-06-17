@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel appointment-panel">
+    <div class="appointment-layout">
+        <div class="appointment-info">
+            <h2>{% trans "Book appointment" %}</h2>
+            <p class="muted">{% trans "Choose a future date. Admin approval is required." %}</p>
+            <div class="appointment-meta">
+                <div>
+                    <span class="label">{% trans "Service hours" %}</span>
+                    <strong>{{ service_start|time:"g:i A" }} - {{ service_end|time:"g:i A" }}</strong>
+                </div>
+                <div>
+                    <span class="label">{% trans "Lunch break" %}</span>
+                    <strong>{{ lunch_start|time:"g:i A" }} - {{ lunch_end|time:"g:i A" }}</strong>
+                </div>
+                <div>
+                    <span class="label">{% trans "Processing time" %}</span>
+                    <strong>{% blocktrans %}{{ processing_minutes }} minutes{% endblocktrans %}</strong>
+                </div>
+            </div>
+
+            <div class="availability-card">
+                <div class="availability-header">
+                    <div>
+                        <h3>{% trans "Availability" %}</h3>
+                        <p class="muted">{{ selected_date|date:"M d, Y" }}</p>
+                        <p class="muted">
+                            {{ selected_location.name }} · {{ selected_location.city }}
+                        </p>
+                        <p class="muted">
+                            {% trans "Capacity per slot" %}: {{ selected_location.capacity_per_slot }}
+                        </p>
+                    </div>
+                    <div class="slot-legend">
+                        <span class="slot-dot available"></span> {% trans "Available" %}
+                        <span class="slot-dot booked"></span> {% trans "Booked" %}
+                        <span class="slot-dot past"></span> {% trans "Unavailable" %}
+                    </div>
+                </div>
+                <div class="slot-grid">
+                    {% for slot in slot_statuses %}
+                        {% if slot.status == 'available' %}
+                            <button type="button"
+                                    class="slot-card {{ slot.status }}"
+                                    data-slot-time="{{ slot.time|time:'H:i' }}"
+                                    data-slot-label="{{ slot.time|time:'g:i A' }}"
+                                    data-slot-status="{{ slot.status }}">
+                                <div class="slot-card-main">
+                                    <span class="slot-time">{{ slot.time|time:"g:i A" }}</span>
+                                    <span class="slot-state">{% trans "Available" %}</span>
+                                </div>
+                                <div class="slot-card-meta">
+                                    <span>{% trans "Spots left" %}: {{ slot.remaining }}/{{ slot.capacity }}</span>
+                                    <span>{% trans "Booked" %}: {{ slot.count }}/{{ slot.capacity }}</span>
+                                </div>
+                                <div class="slot-bar">
+                                    <span style="width: {{ slot.fill_pct }}%"></span>
+                                </div>
+                            </button>
+                        {% else %}
+                            <div class="slot-card {{ slot.status }}">
+                                <div class="slot-card-main">
+                                    <span class="slot-time">{{ slot.time|time:"g:i A" }}</span>
+                                    {% if slot.status == 'booked' %}
+                                        <span class="slot-state">{% trans "Full" %}</span>
+                                    {% else %}
+                                        <span class="slot-state">{% trans "Unavailable" %}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="slot-card-meta">
+                                    {% if slot.status == 'booked' %}
+                                        <span>{% trans "Spots left" %}: 0/{{ slot.capacity }}</span>
+                                        <span>{% trans "Booked" %}: {{ slot.capacity }}/{{ slot.capacity }}</span>
+                                    {% else %}
+                                        <span>{% trans "Time passed" %}</span>
+                                        <span>{% trans "Booked" %}: {{ slot.count }}/{{ slot.capacity }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="slot-bar">
+                                    <span style="width: {{ slot.fill_pct }}%"></span>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p class="muted selected-time">
+                    {% trans "Selected time" %}: <strong data-selected-time>{% trans "None" %}</strong>
+                </p>
+                {% if not available_times %}
+                    <p class="muted">{% trans "No slots available for this date." %}</p>
+                    {% if next_available_date %}
+                        <p class="muted">
+                            {% trans "Next available day" %}:
+                            {{ next_available_date|date:"M d, Y" }}
+                        </p>
+                        <div class="slot-list">
+                            {% for slot in next_available_slots %}
+                                <span class="slot-chip available">{{ slot|time:"g:i A" }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="appointment-form">
+            <form method="post" class="form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-error">{{ form.non_field_errors|striptags }}</div>
+                {% endif %}
+                {% for field in form %}
+                    {% if field.is_hidden %}
+                        {{ field }}
+                    {% else %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="form-error">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                <button class="btn btn-primary" type="submit">{% trans "Book appointment" %}</button>
+            </form>
+            <p class="muted tip">{% trans "Tip: Change the date to see available slots instantly." %}</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    const dateInput = document.querySelector('input[name="appointment_date"]');
+    const locationInput = document.querySelector('select[name="location"]');
+    const updateQuery = () => {
+        const params = new URLSearchParams(window.location.search);
+        if (dateInput && dateInput.value) {
+            params.set('date', dateInput.value);
+        }
+        if (locationInput && locationInput.value) {
+            params.set('location', locationInput.value);
+        }
+        window.location = `${window.location.pathname}?${params.toString()}`;
+    };
+    if (dateInput) {
+        dateInput.addEventListener('change', () => {
+            updateQuery();
+        });
+    }
+    if (locationInput) {
+        locationInput.addEventListener('change', () => {
+            updateQuery();
+        });
+    }
+
+    const slotPicker = document.querySelector('.appointment-panel');
+    if (slotPicker) {
+        const select = slotPicker.querySelector('select[name="appointment_time"]');
+        const selectedLabel = slotPicker.querySelector('[data-selected-time]');
+        const chips = slotPicker.querySelectorAll('[data-slot-time]');
+
+        const updateSelection = (value) => {
+            chips.forEach((chip) => {
+                const isSelected = chip.dataset.slotTime === value;
+                chip.classList.toggle('selected', isSelected);
+                if (isSelected && selectedLabel) {
+                    selectedLabel.textContent = chip.dataset.slotLabel;
+                }
+            });
+            if (selectedLabel && !value) {
+                selectedLabel.textContent = '{% trans "None" %}';
+            }
+        };
+
+        chips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const timeValue = chip.dataset.slotTime;
+                if (select && timeValue) {
+                    select.value = timeValue;
+                    updateSelection(timeValue);
+                }
+            });
+        });
+
+        if (select) {
+            select.addEventListener('change', () => updateSelection(select.value));
+            if (select.value) {
+                updateSelection(select.value);
+            }
+        }
+    }
+</script>
+{% endblock %}

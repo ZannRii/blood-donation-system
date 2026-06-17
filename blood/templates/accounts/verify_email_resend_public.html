@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Resend verification email" %}</h2>
+    <p class="muted">{% trans "Enter your email and we will resend the verification link." %}</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="email">{% trans "Email" %}</label>
+            <input type="email" name="email" id="email" required />
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "Send link" %}</button>
+    </form>
+</section>
+{% endblock %}

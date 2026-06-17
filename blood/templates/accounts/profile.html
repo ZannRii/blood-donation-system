@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow account-profile-panel">
+    <h2>{% trans "My Profile" %}</h2>
+    <p class="muted">{% trans "Keep your details up to date." %}</p>
+    <div class="summary-grid profile-summary">
+        <div class="summary-card">
+            <span class="label">{% trans "Email" %}</span>
+            <strong>{{ user.email }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "NRC number" %}</span>
+            <strong>{{ user.nrc_number }}</strong>
+        </div>
+    </div>
+    {% if not user.is_nrc_verified and not user.has_nrc_documents %}
+        <div class="message error">
+            {% trans "NRC documents are not submitted yet." %}
+            <a class="link" href="{% url 'nrc_verification' %}">{% trans "Upload now" %}</a>
+        </div>
+    {% elif user.nrc_verification_status == 'REJECTED' %}
+        <div class="message error">
+            {% trans "Your NRC verification was rejected." %}
+            {% if user.nrc_rejection_reason %}
+                {{ user.nrc_rejection_reason }}
+            {% endif %}
+            <a class="link" href="{% url 'nrc_verification' %}">{% trans "Re-upload now" %}</a>
+        </div>
+    {% elif not user.is_nrc_verified %}
+        <div class="message">{% trans "Your NRC verification is pending review." %}</div>
+    {% endif %}
+    <form method="post" class="form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <div class="muted">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">{% trans "Save changes" %}</button>
+    </form>
+</section>
+{% endblock %}

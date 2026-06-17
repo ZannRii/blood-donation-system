@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Appointment queue" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    <form method="get" class="search-toolbar">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="{% trans 'Search donor, hospital, city, or status' %}"
+        />
+        <select name="status">
+            <option value="">{% trans "All statuses" %}</option>
+            {% for code, label in status_choices %}
+                <option value="{{ code }}"{% if status_filter == code %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-outline" type="submit">{% trans "Search" %}</button>
+        <a class="btn btn-outline" href="{% url 'appointment_queue' %}">{% trans "Clear" %}</a>
+    </form>
+
+    {% if appointments %}
+        <div class="table appointment-table">
+            <div class="table-row table-head">
+                <div>{% trans "Donor" %}</div>
+                <div>{% trans "Date" %}</div>
+                <div>{% trans "Time" %}</div>
+                <div>{% trans "Location" %}</div>
+                <div>{% trans "Status" %}</div>
+                <div>{% trans "Action" %}</div>
+            </div>
+            {% for appt in appointments %}
+                <div class="table-row">
+                    <div>{{ appt.donor.user.email }}</div>
+                    <div>{{ appt.appointment_date }}</div>
+                    <div>{{ appt.appointment_time|time:"g:i A" }}</div>
+                    <div>
+                        {% if appt.location %}
+                            {{ appt.location.name }}
+                        {% else %}
+                            {% trans "TBD" %}
+                        {% endif %}
+                    </div>
+                    <div class="status {{ appt.status|lower }}">{{ appt.get_status_display }}</div>
+                    <div class="actions appointment-actions">
+                        <form method="post" class="appointment-action-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="appointment_id" value="{{ appt.id }}" />
+                            <input type="hidden" name="q" value="{{ search_query }}" />
+                            <input type="hidden" name="status" value="{{ status_filter }}" />
+                            <select name="action" class="appointment-action-select" required>
+                                <option value="" selected disabled>{% trans "Select action" %}</option>
+                                <option value="APPROVED">{% trans "Approve" %}</option>
+                                <option value="COMPLETED">{% trans "Mark donated" %}</option>
+                                <option value="NO_SHOW">{% trans "Mark no show" %}</option>
+                                <option value="REJECTED">{% trans "Reject" %}</option>
+                            </select>
+                            <span class="donated-units-wrap">
+                                <input
+                                    type="number"
+                                    name="donated_units"
+                                    min="1"
+                                    max="5"
+                                    value="{{ appt.donated_units|default:1 }}"
+                                    title="{% trans 'Units for Mark donated action' %}"
+                                    aria-label="{% trans 'Donated units' %}"
+                                    disabled
+                                />
+                            </span>
+                            <button class="btn btn-outline" type="submit">{% trans "Update" %}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No appointments yet." %}</p>
+    {% endif %}
+</section>
+
+<script>
+    (function () {
+        const forms = document.querySelectorAll('.appointment-action-form');
+        forms.forEach(function (form) {
+            const actionSelect = form.querySelector('.appointment-action-select');
+            const unitsWrap = form.querySelector('.donated-units-wrap');
+            const unitsInput = unitsWrap ? unitsWrap.querySelector('input[name="donated_units"]') : null;
+            if (!actionSelect || !unitsWrap || !unitsInput) {
+                return;
+            }
+
+            function toggleUnits() {
+                const showUnits = actionSelect.value === 'COMPLETED';
+                unitsWrap.classList.toggle('visible', showUnits);
+                unitsInput.disabled = !showUnits;
+            }
+
+            actionSelect.addEventListener('change', toggleUnits);
+            toggleUnits();
+        });
+    })();
+</script>
+{% endblock %}

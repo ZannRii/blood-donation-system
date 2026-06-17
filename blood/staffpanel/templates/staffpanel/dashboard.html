@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="page-header">
+        <div>
+            <h1>{% trans "Staff panel" %}</h1>
+            <p class="muted">{% trans "Manage verification, appointments, requests, and blood stocks." %}</p>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <h2 class="section-title">{% trans "Users" %}</h2>
+        <div class="card-grid admin-cards">
+            <div class="card">
+                <h3>{% trans "Total users" %}</h3>
+                <p class="stat-number">{{ users_total }}</p>
+                <a class="link" href="{% url 'user_directory' %}">{% trans "View users" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Donors" %}</h3>
+                <p class="stat-number">{{ donors_total }}</p>
+                <a class="link" href="{% url 'user_directory' %}?role=DONOR">{% trans "View donors" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Requesters" %}</h3>
+                <p class="stat-number">{{ requesters_total }}</p>
+                <a class="link" href="{% url 'user_directory' %}?role=REQUESTER">{% trans "View requesters" %}</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <h2 class="section-title">{% trans "Queues" %}</h2>
+        <div class="card-grid admin-cards">
+            <div class="card">
+                <h3>{% trans "Pending NRC verifications" %}</h3>
+                <p class="stat-number">{{ pending_verifications }}</p>
+                <a class="link" href="{% url 'verification_queue' %}">{% trans "Review" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Pending requester verifications" %}</h3>
+                <p class="stat-number">{{ pending_requester_verifications }}</p>
+                <a class="link" href="{% url 'requester_verification_queue' %}">{% trans "Review" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Role change requests" %}</h3>
+                <p class="stat-number">{{ pending_role_change_requests }}</p>
+                <a class="link" href="{% url 'role_change_queue' %}">{% trans "Review" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Pending appointments" %}</h3>
+                <p class="stat-number">{{ pending_appointments }}</p>
+                <a class="link" href="{% url 'appointment_queue' %}">{% trans "Review" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Open requests" %}</h3>
+                <p class="stat-number">{{ open_requests }}</p>
+                <a class="link" href="{% url 'request_queue' %}">{% trans "Manage" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Blood Stocks" %}</h3>
+                <p class="stat-number">{{ stock_low }}</p>
+                <a class="link" href="{% url 'stock_overview' %}">{% trans "Open" %}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

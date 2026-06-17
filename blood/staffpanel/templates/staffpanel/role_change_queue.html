@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Role change requests" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    <div class="panel-subsection">
+        <h3>{% trans "Pending requests" %}</h3>
+        {% if pending_requests %}
+            <div class="table role-change-table">
+                <div class="table-row table-head">
+                    <div>{% trans "Email" %}</div>
+                    <div>{% trans "Current role" %}</div>
+                    <div>{% trans "Requested role" %}</div>
+                    <div>{% trans "Reason" %}</div>
+                    <div>{% trans "Created" %}</div>
+                    <div>{% trans "Action" %}</div>
+                </div>
+                {% for item in pending_requests %}
+                    <div class="table-row">
+                        <div>{{ item.user.email }}</div>
+                        <div>{{ item.get_current_role_display }}</div>
+                        <div>{{ item.get_requested_role_display }}</div>
+                        <div>{{ item.reason|default:"-" }}</div>
+                        <div>{{ item.created_at|date:"Y-m-d H:i" }}</div>
+                        <div class="actions">
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="request_id" value="{{ item.id }}" />
+                                <input type="text" name="admin_note" placeholder="{% trans 'Admin note (optional)' %}" />
+                                <button class="btn btn-primary" type="submit" name="action" value="approve">{% trans "Approve" %}</button>
+                                <button class="btn btn-outline" type="submit" name="action" value="reject">{% trans "Reject" %}</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No pending role change requests." %}</p>
+        {% endif %}
+    </div>
+
+    <div class="panel-subsection">
+        <h3>{% trans "Recent decisions" %}</h3>
+        {% if recent_requests %}
+            <div class="table role-change-table">
+                <div class="table-row table-head">
+                    <div>{% trans "Email" %}</div>
+                    <div>{% trans "Requested role" %}</div>
+                    <div>{% trans "Status" %}</div>
+                    <div>{% trans "Admin note" %}</div>
+                    <div>{% trans "Reviewed by" %}</div>
+                    <div>{% trans "Reviewed at" %}</div>
+                </div>
+                {% for item in recent_requests %}
+                    <div class="table-row">
+                        <div>{{ item.user.email }}</div>
+                        <div>{{ item.get_requested_role_display }}</div>
+                        <div class="status {{ item.status|lower }}">{{ item.get_status_display }}</div>
+                        <div>{{ item.admin_note|default:"-" }}</div>
+                        <div>{% if item.reviewed_by %}{{ item.reviewed_by.email }}{% else %}-{% endif %}</div>
+                        <div>{% if item.reviewed_at %}{{ item.reviewed_at|date:"Y-m-d H:i" }}{% else %}-{% endif %}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No recent role change decisions." %}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

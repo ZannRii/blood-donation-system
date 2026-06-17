@@ -1,0 +1,270 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BloodConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20260304-06" />
+</head>
+<body
+    class="{% if user.is_authenticated %}app-body{% endif %}"
+    data-confirm-default-message="{% trans 'Are you sure you want to continue?' %}"
+    {% if user.is_authenticated %}
+    data-admin-notification-feed-url="{% url 'notifications_feed' %}"
+    data-admin-notifications-url="{% url 'notifications' %}"
+    data-admin-notification-read-all-url="{% url 'notifications_read_all' %}"
+    data-admin-notification-clear-all-url="{% url 'notifications_clear_all' %}"
+    data-admin-notification-open-label="{% trans 'Open' %}"
+    data-admin-notification-read-label="{% trans 'Read' %}"
+    data-admin-notification-unread-label="{% trans 'Unread' %}"
+    data-admin-notification-mark-all-label="{% trans 'Mark all as read' %}"
+    data-admin-notification-clear-all-label="{% trans 'Clear all notifications' %}"
+    data-admin-notification-empty-label="{% trans 'No notifications yet.' %}"
+    data-admin-notification-title-label="{% trans 'Notifications' %}"
+    data-admin-notification-view-all-label="{% trans 'View all notifications' %}"
+    {% endif %}
+>
+    {% if user.is_authenticated %}
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <a class="brand" href="{% url 'home' %}">BloodConnect</a>
+                    <span class="role-pill">{{ user.get_role_display }}</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a class="sidebar-direct-link" href="{% url 'home' %}">{% trans "Home" %}</a>
+                    <a class="sidebar-direct-link" href="{% url 'open_requests' %}">{% trans "Open Requests" %}</a>
+
+                    {% if user.is_staff %}
+                        <details class="sidebar-group">
+                            <summary class="sidebar-group-summary">{% trans "Management" %}</summary>
+                            <div class="sidebar-group-links">
+                                <a class="nav-link" href="{% url 'user_directory' %}">{% trans "User directory" %}</a>
+                                <a class="nav-link" href="{% url 'appointment_queue' %}">{% trans "Appointments" %}</a>
+                                <a class="nav-link" href="{% url 'stock_overview' %}">{% trans "Blood Stocks" %}</a>
+                            </div>
+                        </details>
+                        <details class="sidebar-group">
+                            <summary class="sidebar-group-summary">{% trans "Verification" %}</summary>
+                            <div class="sidebar-group-links">
+                                <a class="nav-link" href="{% url 'verification_queue' %}">{% trans "NRC verification" %}</a>
+                                <a class="nav-link" href="{% url 'requester_verification_queue' %}">{% trans "Requester verification" %}</a>
+                                <a class="nav-link" href="{% url 'role_change_queue' %}">{% trans "Role change requests" %}</a>
+                            </div>
+                        </details>
+                    {% else %}
+                        {% if user.is_donor %}
+                            <details class="sidebar-group">
+                                <summary class="sidebar-group-summary">{% trans "Donation" %}</summary>
+                                <div class="sidebar-group-links">
+                                    <a class="nav-link" href="{% url 'book_appointment' %}">{% trans "Book appointment" %}</a>
+                                    <a class="nav-link" href="{% url 'donor_appointments' %}">{% trans "My appointments" %}</a>
+                                    <a class="nav-link" href="{% url 'donation_history' %}">{% trans "Donation history" %}</a>
+                                </div>
+                            </details>
+                        {% endif %}
+                        {% if user.is_requester %}
+                            <details class="sidebar-group">
+                                <summary class="sidebar-group-summary">{% trans "Request" %}</summary>
+                                <div class="sidebar-group-links">
+                                    <a class="nav-link" href="{% url 'create_request' %}">{% trans "Create request" %}</a>
+                                    <a class="nav-link" href="{% url 'my_requests' %}">{% trans "My Requests" %}</a>
+                                </div>
+                            </details>
+                        {% endif %}
+                        <details class="sidebar-group">
+                            <summary class="sidebar-group-summary">{% trans "Verification" %}</summary>
+                            <div class="sidebar-group-links">
+                                {% if user.is_donor or user.is_requester %}
+                                    <a class="nav-link" href="{% url 'nrc_verification' %}">{% trans "NRC Verification" %}</a>
+                                {% endif %}
+                                {% if user.is_requester %}
+                                    <a class="nav-link" href="{% url 'requester_verification' %}">{% trans "Requester verification" %}</a>
+                                {% endif %}
+                                {% if user.role != 'BOTH' %}
+                                    <a class="nav-link" href="{% url 'request_dual_role' %}">{% trans "Request dual role" %}</a>
+                                {% endif %}
+                            </div>
+                        </details>
+                    {% endif %}
+
+                    <details class="sidebar-group">
+                        <summary class="sidebar-group-summary">{% trans "Account" %}</summary>
+                        <div class="sidebar-group-links">
+                            <a class="nav-link" href="{% url 'notifications' %}">{% trans "Notifications" %}</a>
+                            <a class="nav-link" href="{% if user.is_donor %}{% url 'donor_profile' %}{% else %}{% url 'profile' %}{% endif %}">{% trans "My Profile" %}</a>
+                        </div>
+                    </details>
+                </nav>
+                <div class="sidebar-footer pinned-up">
+                    <form class="lang-switch no-confirm" action="{% url 'set_language' %}" method="post" data-skip-confirm="true">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <select name="language">
+                            {% get_current_language as LANGUAGE_CODE %}
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang in LANGUAGES %}
+                                <option value="{{ lang.0 }}"{% if lang.0 == LANGUAGE_CODE %} selected{% endif %}>{{ lang.1 }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-outline" type="submit">{% trans "Change" %}</button>
+                    </form>
+                    <a class="btn btn-outline btn-block" href="{% url 'logout' %}" data-confirm="{% trans 'Are you sure you want to log out?' %}">{% trans "Logout" %}</a>
+                </div>
+            </aside>
+
+            <div class="app-main">
+                <header class="topbar">
+                    <div>
+                        <div class="topbar-label">{% trans "Signed in as" %}</div>
+                        <div class="topbar-user">{{ user.email }}</div>
+                    </div>
+                    <div class="topbar-actions">
+                        <details class="notification-menu">
+                            <summary class="notification-trigger" aria-label="{% trans 'Notifications' %}">
+                                <span class="notification-bell" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                                        <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-5h-1v-6a6 6 0 1 0-12 0v6H5a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2Zm-3 0H8v-6a4 4 0 1 1 8 0v6Z"></path>
+                                    </svg>
+                                </span>
+                                <span class="notification-count{% if admin_unread_notifications == 0 %} is-hidden{% endif %}" data-admin-notification-count>{{ admin_unread_notifications }}</span>
+                            </summary>
+                            <div class="notification-dropdown">
+                                <div class="notification-dropdown-header">
+                                    <strong>{% trans "Notifications" %}</strong>
+                                    <div class="notification-header-actions">
+                                        <form method="post" action="{% url 'notifications_read_all' %}" data-admin-notification-mark-all-form class="{% if admin_unread_notifications == 0 %}is-hidden{% endif %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit" class="btn btn-outline btn-small">{% trans "Mark all as read" %}</button>
+                                        </form>
+                                        <form method="post" action="{% url 'notifications_clear_all' %}" data-admin-notification-clear-all-form class="{% if not admin_recent_notifications %}is-hidden{% endif %}" data-confirm="{% trans 'Clear all notifications?' %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit" class="btn btn-outline btn-small">{% trans "Clear all notifications" %}</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <ul class="notification-list" data-admin-notification-list>
+                                    {% for item in admin_recent_notifications %}
+                                        <li class="notification-item js-admin-notification-row {% if not item.is_read %}unread{% endif %}" data-admin-notification-item="{{ item.id }}"{% if not item.is_read %} data-read-url="{% url 'notification_read' item.id %}"{% endif %}>
+                                            <div class="notification-title">{{ item.title }}</div>
+                                            {% if item.message %}
+                                                <div class="notification-message">{{ item.message }}</div>
+                                            {% endif %}
+                                                <div class="notification-meta">{{ item.created_at|date:"Y-m-d H:i" }}</div>
+                                                <div class="notification-actions">
+                                                    {% if item.link %}
+                                                        <a class="btn btn-outline btn-small notification-open-link js-admin-notification-open-link" href="{{ item.link }}">{% trans "Open" %}</a>
+                                                    {% endif %}
+                                                    <span class="notification-state-dot {% if item.is_read %}is-read{% else %}is-unread{% endif %}" title="{% if item.is_read %}{% trans 'Read' %}{% else %}{% trans 'Unread' %}{% endif %}"></span>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                                <p class="muted{% if admin_recent_notifications %} is-hidden{% endif %}" data-admin-notification-empty>{% trans "No notifications yet." %}</p>
+                                <div class="notification-footer">
+                                    <a class="btn btn-outline btn-small notification-view-all" href="{% url 'notifications' %}">{% trans "View all notifications" %}</a>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </header>
+    {% else %}
+        <header class="site-header">
+            <div class="container nav-wrap">
+                <a class="brand" href="{% url 'home' %}">BloodConnect</a>
+                <nav class="nav">
+                    <a href="{% url 'home' %}">{% trans "Home" %}</a>
+                    <a href="{% url 'open_requests' %}">{% trans "Open Requests" %}</a>
+                    <a href="{% url 'register' %}">{% trans "Register" %}</a>
+                    <a class="btn btn-primary" href="{% url 'login' %}">{% trans "Login" %}</a>
+                </nav>
+                <form class="lang-switch no-confirm" action="{% url 'set_language' %}" method="post" data-skip-confirm="true">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <select name="language">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% for lang in LANGUAGES %}
+                            <option value="{{ lang.0 }}"{% if lang.0 == LANGUAGE_CODE %} selected{% endif %}>{{ lang.1 }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-outline" type="submit">{% trans "Change" %}</button>
+                </form>
+            </div>
+        </header>
+        <div class="app-main guest-main">
+    {% endif %}
+
+            <main class="container main-content">
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <div class="message {{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    {% if user.is_authenticated %}
+        </div>
+    {% endif %}
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>&copy; {% now "Y" %} {% trans "BloodConnect · A secure, reliable blood donation platform." %}</span>
+        </div>
+    </footer>
+    {% if user.is_authenticated %}
+        <script src="{% static 'js/admin_notifications.js' %}?v=20260304-01"></script>
+    {% endif %}
+    <script>
+        (function () {
+            const defaultMessage = document.body.dataset.confirmDefaultMessage || 'Are you sure you want to continue?';
+
+            function shouldConfirmForm(form, submitter) {
+                if (!form || !(form instanceof HTMLFormElement)) {
+                    return false;
+                }
+                if ((form.method || '').toLowerCase() !== 'post') {
+                    return false;
+                }
+                if (form.dataset.skipConfirm === 'true' || submitter?.dataset.skipConfirm === 'true') {
+                    return false;
+                }
+                return true;
+            }
+
+            document.addEventListener('submit', function (event) {
+                const form = event.target;
+                const submitter = event.submitter || null;
+                if (!shouldConfirmForm(form, submitter)) {
+                    return;
+                }
+
+                const message = submitter?.dataset.confirm || form.dataset.confirm || defaultMessage;
+                if (!window.confirm(message)) {
+                    event.preventDefault();
+                }
+            }, true);
+
+            document.addEventListener('click', function (event) {
+                const link = event.target.closest('a[data-confirm]');
+                if (!link) {
+                    return;
+                }
+                const message = link.dataset.confirm || defaultMessage;
+                if (!window.confirm(message)) {
+                    event.preventDefault();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

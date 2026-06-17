@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>{% blocktrans with user_name=user.display_name %}Welcome, {{ user_name }}.{% endblocktrans %}</h1>
+        <p class="muted">{% trans "Keep your profile updated and book appointments to help patients quickly." %}</p>
+    </div>
+    <div class="header-actions">
+        <a class="btn btn-primary" href="{% url 'book_appointment' %}">{% trans "Book appointment" %}</a>
+        <a class="btn btn-outline" href="{% url 'donor_profile' %}">{% trans "Update profile" %}</a>
+    </div>
+</section>
+
+{% if needs_email_verification %}
+    <div class="message error">{% trans "Please verify your email to continue." %} <a class="link" href="{% url 'resend_verification' %}">{% trans "Resend" %}</a></div>
+{% endif %}
+{% if needs_nrc_submission %}
+    <div class="message error">
+        {% trans "Please upload clear NRC front and back images before admin review." %}
+        <a class="link" href="{% url 'nrc_verification' %}">{% trans "Upload now" %}</a>
+    </div>
+{% elif nrc_rejected %}
+    <div class="message error">
+        {% trans "Your NRC verification was rejected." %}
+        {% if nrc_rejection_reason %}
+            {{ nrc_rejection_reason }}
+        {% endif %}
+        <a class="link" href="{% url 'nrc_verification' %}">{% trans "Re-upload now" %}</a>
+    </div>
+{% elif needs_nrc_verification %}
+    <div class="message error">{% trans "Your NRC verification is pending." %}</div>
+{% endif %}
+
+<section class="eligibility-widget">
+    <div class="eligibility-card {% if is_eligible %}eligible{% else %}ineligible{% endif %}">
+        <div class="eligibility-header">
+            <span class="label">{% trans "Eligibility" %}</span>
+            <span class="eligibility-status {% if is_eligible %}eligible{% else %}ineligible{% endif %}">
+                <span class="eligibility-dot"></span>
+                {% if is_eligible %}{% trans "Eligible" %}{% else %}{% trans "Ineligible" %}{% endif %}
+            </span>
+        </div>
+        <div class="eligibility-text">
+            {% if is_eligible %}
+                {% trans "Eligible to donate" %}
+            {% else %}
+                {% trans "Not eligible yet" %}
+            {% endif %}
+        </div>
+        <div class="eligibility-breakdown">
+            <div class="eligibility-item {% if weight_ok %}ok{% else %}bad{% endif %}">
+                <span class="label">{% trans "Weight" %}</span>
+                <strong>
+                    {% if profile and profile.weight %}
+                        {{ profile.weight }} kg
+                    {% else %}
+                        {% trans "Not provided" %}
+                    {% endif %}
+                </strong>
+                <span class="muted">{% trans "Minimum 45 kg" %}</span>
+            </div>
+            <div class="eligibility-item {% if last_donation_ok %}ok{% else %}bad{% endif %}">
+                <span class="label">{% trans "Last donation" %}</span>
+                <strong>
+                    {% if profile and profile.last_donation_date %}
+                        {{ profile.last_donation_date|date:"M d, Y" }}
+                    {% else %}
+                        {% trans "No record" %}
+                    {% endif %}
+                </strong>
+                <span class="muted">
+                    {% if profile and profile.last_donation_date %}
+                        {{ days_since_last }} {% trans "days ago" %}
+                    {% else %}
+                        {% trans "No previous donation" %}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="eligibility-item {% if is_eligible %}ok{% else %}bad{% endif %}">
+                <span class="label">{% trans "Next eligible" %}</span>
+                <strong>
+                    {% if next_eligible_date %}
+                        {{ next_eligible_date|date:"M d, Y" }}
+                    {% else %}
+                        {% trans "Now" %}
+                    {% endif %}
+                </strong>
+                <span class="muted">{% trans "Based on last donation." %}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-grid">
+    <div class="panel">
+        <div class="panel-header">
+            <h2>{% trans "Upcoming appointments" %}</h2>
+            <a class="link" href="{% url 'donor_appointments' %}">{% trans "View all" %}</a>
+        </div>
+        {% if upcoming_appointments %}
+            <div class="list-stack">
+                {% for appt in upcoming_appointments %}
+                    <div class="list-row">
+                        <div>
+                            <strong>{{ appt.appointment_date }}</strong>
+                            <div class="muted">{{ appt.appointment_time|time:"g:i A" }}</div>
+                            <div class="muted">
+                                {% if appt.location %}
+                                    {{ appt.location.name }}
+                                {% else %}
+                                    {% trans "TBD" %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <span class="status {{ appt.status|lower }}">{{ appt.get_status_display }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No upcoming appointments." %}</p>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>{% trans "Donation history" %}</h2>
+            <a class="link" href="{% url 'donation_history' %}">{% trans "View all" %}</a>
+        </div>
+        {% if donation_history %}
+            <div class="list-stack">
+                {% for donation in donation_history %}
+                    <div class="list-row">
+                        <div>
+                            <strong>{{ donation.donated_at|date:"Y-m-d" }}</strong>
+                            <div class="muted">
+                                {{ donation.blood_group }} · {{ donation.units }} {% trans "Unit(s)" %}
+                                {% if donation.appointment and donation.appointment.location %}
+                                    · {{ donation.appointment.location.name }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <span class="status completed">{% trans "Completed" %}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No donation history yet." %}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Open requests" %}</h2>
+        <a class="link" href="{% url 'open_requests' %}">{% trans "View all" %}</a>
+    </div>
+
+    {% if open_requests %}
+        <div class="card-grid">
+            {% for request in open_requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units needed" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No open requests right now." %}</p>
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Verification failed" %}</h2>
+    <p class="muted">{% trans "The verification link is invalid or expired." %}</p>
+    <a class="btn btn-outline" href="{% url 'resend_verification_public' %}">{% trans "Resend verification" %}</a>
+</section>
+{% endblock %}

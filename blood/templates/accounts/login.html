@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Welcome back" %}</h2>
+    <p class="muted">{% trans "Use your email and password to sign in." %}</p>
+    <form method="post" class="form no-confirm" data-skip-confirm="true">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+            <div class="form-error">{{ form.non_field_errors|striptags }}</div>
+        {% endif %}
+        <div class="form-group password-toggle-row">
+            <label class="password-toggle-label" for="toggle-login-password">
+                <input id="toggle-login-password" type="checkbox" />
+                <span>{% trans "Show password" %}</span>
+            </label>
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "Login" %}</button>
+    </form>
+    <p class="muted"><a class="link" href="{% url 'password_reset' %}">{% trans "Forgot password?" %}</a></p>
+    <p class="muted"><a class="link" href="{% url 'resend_verification_public' %}">{% trans "Resend verification email" %}</a></p>
+</section>
+<script>
+    (function () {
+        const toggle = document.getElementById('toggle-login-password');
+        if (!toggle) return;
+        const form = toggle.closest('form');
+        const passwordInputs = form.querySelectorAll('input[type="password"]');
+        toggle.addEventListener('change', function () {
+            const targetType = toggle.checked ? 'text' : 'password';
+            passwordInputs.forEach(function (input) {
+                input.type = targetType;
+            });
+        });
+    })();
+</script>
+{% endblock %}

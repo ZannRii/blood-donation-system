@@ -1,0 +1,1893 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BloodConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-21 22:31+0630\n"
+"PO-Revision-Date: 2026-02-03 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: my\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: accounts/forms.py:11 staffpanel/templates/staffpanel/user_detail.html:31
+#: staffpanel/templates/staffpanel/user_directory.html:44
+#: staffpanel/templates/staffpanel/verification_queue.html:15
+msgid "Role"
+msgstr "အခန်းကဏ္ဍ"
+
+#: accounts/forms.py:12 accounts/models.py:46
+#: staffpanel/templates/staffpanel/appointment_queue.html:14
+msgid "Donor"
+msgstr "သွေးလှူရှင်"
+
+#: accounts/forms.py:12 accounts/models.py:47
+msgid "Requester"
+msgstr "သွေးအလှူခံသူ"
+
+#: accounts/forms.py:21 staffpanel/templates/staffpanel/user_detail.html:27
+#: staffpanel/templates/staffpanel/user_directory.html:43
+#: staffpanel/templates/staffpanel/verification_queue.html:14
+#: templates/accounts/profile.html:10
+#: templates/accounts/verify_email_resend_public.html:11
+#: templates/donors/profile.html:15
+msgid "Email"
+msgstr "အီးမေးလ်"
+
+#: accounts/forms.py:22 staffpanel/forms.py:26
+msgid "Password"
+msgstr "စကားဝှက်"
+
+#: accounts/forms.py:34 accounts/forms.py:67
+msgid "No account found with that email."
+msgstr "ဤအီးမေးလ်ဖြင့် အကောင့်မတွေ့ပါ။"
+
+#: accounts/forms.py:37
+msgid "Incorrect password."
+msgstr "စကားဝှက်မမှန်ပါ။"
+
+#: accounts/models.py:40
+msgid "Male"
+msgstr "အမျိုးသား"
+
+#: accounts/models.py:41
+msgid "Female"
+msgstr "အမျိုးသမီး"
+
+#: accounts/models.py:42
+msgid "Prefer not to say"
+msgstr "မပြောလိုပါ"
+
+#: accounts/models.py:45
+msgid "Admin"
+msgstr "အက်ဒမင်"
+
+#: accounts/models.py:56 staffpanel/templates/staffpanel/user_detail.html:74
+#: templates/accounts/profile.html:14 templates/donors/profile.html:19
+msgid "NRC number"
+msgstr "NRC နံပါတ်"
+
+#: accounts/models.py:67 donors/forms.py:81
+#: staffpanel/templates/staffpanel/user_detail.html:66
+msgid "Display name"
+msgstr "အသုံးပြုမည့်နာမည်"
+
+#: accounts/models.py:68 donors/forms.py:83
+msgid "Public name shown in the app"
+msgstr "အပ်ထဲမှာ ပြသမည့် အမည်"
+
+#: accounts/models.py:75 donors/forms.py:86
+#: staffpanel/templates/staffpanel/user_detail.html:70
+msgid "Gender"
+msgstr "ကျား/မ"
+
+#: accounts/utils.py:19
+msgid "Verify your email"
+msgstr "အီးမေးလ်အတည်ပြုရန်"
+
+#: accounts/utils.py:21
+#, python-brace-format
+msgid ""
+"Hi {email},\n"
+"\n"
+"Please verify your email for BloodConnect by clicking the link below:\n"
+"{verify_url}\n"
+"\n"
+"If you did not create this account, you can ignore this email."
+msgstr ""
+"မင်္ဂလာပါ {email}၊\n"
+"\n"
+"BloodConnect အတွက် အီးမေးလ်အတည်ပြုရန် အောက်ပါလင့်ခ်ကို နှိပ်ပါ။\n"
+"{verify_url}\n"
+"\n"
+"ဤအကောင့်ကို သင်မဖန်တီးခဲ့ပါက မသက်ဆိုင်ပါ။"
+
+#: accounts/validators.py:41
+msgid ""
+"Phone number must be a valid Myanmar mobile number (e.g., 09XXXXXXXXX or "
+"+959XXXXXXXXX)."
+msgstr "ဖုန်းနံပါတ်သည် မြန်မာမိုဘိုင်းနံပါတ်ဖြစ်ရမည် (ဥပမာ 09XXXXXXXXX သို့မဟုတ် +959XXXXXXXXX)။"
+
+#: accounts/validators.py:52
+msgid "NRC format must look like 12/ABC(N)123456 or ၁၂/မကန(N)၁၂၃၄၅၆"
+msgstr "NRC ပုံစံသည် 12/ABC(N)123456 သို့မဟုတ် ၁၂/မကန(N)၁၂၃၄၅၆ ပုံစံဖြစ်ရမည်။"
+
+#: accounts/validators.py:58
+msgid "Invalid NRC state/region code."
+msgstr "NRC ရှေ့က ကုဒ် မမှန်ကန်ပါ။"
+
+#: accounts/validators.py:61
+msgid "NRC state/region code must be between 1 and 14."
+msgstr "NRC ရှေ့က ကုဒ်သည် 1 မှ 14 အတွင်း ဖြစ်ရမည်။"
+
+#: accounts/views.py:85
+msgid "Account created. Please verify your email to continue."
+msgstr "အကောင့်ဖန်တီးပြီးပါပြီ။ ဆက်လက်အသုံးပြုရန် အီးမေးလ်အတည်ပြုပါ။"
+
+#: accounts/views.py:102
+msgid "Welcome back!"
+msgstr "ပြန်လည်ကြိုဆိုပါတယ်!"
+
+#: accounts/views.py:112
+msgid "Logged out successfully."
+msgstr "ထွက်ပြီးပါပြီ။"
+
+#: accounts/views.py:138 accounts/views.py:163
+msgid "Your email is already verified."
+msgstr "သင့်အီးမေးလ်သည် အတည်ပြုပြီးဖြစ်သည်။"
+
+#: accounts/views.py:147 accounts/views.py:153
+msgid "Email verified successfully."
+msgstr "အီးမေးလ် အတည်ပြုပြီးပါပြီ။"
+
+#: accounts/views.py:156
+msgid "Verification link is invalid or expired."
+msgstr "အတည်ပြုလင့်ခ် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။"
+
+#: accounts/views.py:167
+msgid "Verification email sent. Please check your inbox."
+msgstr "အတည်ပြုမေးလ် ပို့ပြီးပါပြီ။ အီးမေးလ်သေတ္တာကို စစ်ဆေးပါ။"
+
+#: accounts/views.py:175
+msgid "Please enter your email address."
+msgstr "သင့်အီးမေးလ်ကို ထည့်ပါ။"
+
+#: accounts/views.py:184
+msgid "If an account exists for that email, a verification link has been sent."
+msgstr "ထိုအီးမေးလ်နှင့်ဆိုင်သော အကောင့်ရှိပါက အတည်ပြုလင့်ခ်ကို ပို့ပြီးပါပြီ။"
+
+#: accounts/views.py:200 donors/views.py:178
+msgid "Profile updated successfully."
+msgstr "ပရိုဖိုင် ပြင်ဆင်ပြီးပါပြီ။"
+
+#: donors/forms.py:13 staffpanel/templates/staffpanel/appointment_queue.html:16
+#: templates/donors/appointments.html:15
+msgid "Time"
+msgstr "အချိန်"
+
+#: donors/forms.py:32
+msgid "Donation location"
+msgstr "လှူဒါန်းရာနေရာ"
+
+#: donors/forms.py:49
+msgid "Past dates are not allowed."
+msgstr "နောက်ကျသည့်ရက်စွဲ မခွင့်ပြုပါ။"
+
+#: donors/forms.py:56
+msgid "Selected time is outside service hours."
+msgstr "ရွေးထားသော အချိန်သည် ဝန်ဆောင်ချိန်အတွင်း မဟုတ်ပါ။"
+
+#: donors/forms.py:68
+msgid "Selected time is already in the past."
+msgstr "ရွေးထားသော အချိန်သည် အတိတ်ဖြစ်နေပြီ။"
+
+#: donors/forms.py:75
+msgid "That time slot is already booked."
+msgstr "အဲဒီအချိန်မှာ အချိန်ချိန်းရှိပြီးသားပါ။"
+
+#: donors/models.py:116
+msgid "Pending"
+msgstr "စောင့်ဆိုင်းနေ"
+
+#: donors/models.py:117
+msgid "Approved"
+msgstr "အတည်ပြုပြီး"
+
+#: donors/models.py:118
+msgid "Donated"
+msgstr "သွေးလှူပြီး"
+
+#: donors/models.py:119
+msgid "No show"
+msgstr "မလာခဲ့"
+
+#: donors/models.py:120
+msgid "Deferred"
+msgstr "ရွှေ့ဆိုင်း"
+
+#: donors/models.py:121
+msgid "Rejected"
+msgstr "ငြင်းပယ်ထား"
+
+#: donors/models.py:122 requests_app/models.py:16
+msgid "Cancelled"
+msgstr "ပယ်ဖျက်"
+
+#: donors/notifications.py:17
+#: staffpanel/templates/staffpanel/appointment_queue.html:30
+#: templates/donors/appointments.html:28 templates/home_donor.html:100
+msgid "TBD"
+msgstr "မသတ်မှတ်ရသေး"
+
+#: donors/notifications.py:19
+msgid "Appointment status updated"
+msgstr "အချိန်ချိန်းအခြေအနေ ပြောင်းလဲပြီးပါပြီ"
+
+#: donors/notifications.py:21
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Your appointment on %(date)s at %(time)s (%(location)s) is now marked as "
+"%(status)s.\n"
+msgstr ""
+"မင်္ဂလာပါ %(name)s၊\n"
+"\n"
+"%(date)s ရက် %(time)s အချိန် (%(location)s) အတွက် အချိန်ချိန်းအခြေအနေကို %(status)s "
+"အဖြစ် ပြောင်းလဲထားပါသည်။\n"
+
+#: donors/notifications.py:32
+msgid ""
+"\n"
+"Please reschedule from your dashboard.\n"
+msgstr ""
+"\n"
+"သင်၏ ဒက်ရှ်ဘုတ်မှ ပြန်ချိန်းပေးပါ။\n"
+
+#: donors/notifications.py:34
+msgid ""
+"\n"
+"Thank you,\n"
+"BloodConnect"
+msgstr ""
+"\n"
+"ကျေးဇူးတင်ပါတယ်,\n"
+"BloodConnect"
+
+#: donors/views.py:33
+msgid "Only donors can book appointments."
+msgstr "သွေးလှူရှင်များသာ အချိန်ချိန်းယူနိုင်သည်။"
+
+#: donors/views.py:38
+msgid "Please verify your email before booking."
+msgstr "အချိန်ချိန်းမတိုင်မီ အီးမေးလ်အတည်ပြုပါ။"
+
+#: donors/views.py:43 requests_app/views.py:25
+#: templates/accounts/dashboard_donor.html:13
+#: templates/accounts/dashboard_requester.html:13 templates/home_donor.html:20
+#: templates/home_requester.html:16
+msgid "Your NRC verification is pending."
+msgstr "NRC အတည်ပြုမှု စောင့်ဆိုင်းနေပါသည်။"
+
+#: donors/views.py:52
+msgid "You are not eligible to donate yet. Check weight or last donation date."
+msgstr "သင်သွေးလှူရန်အရည်အချင်းမပြည့်မီပါ။ ကိုယ်အလေးချိန် သို့မဟုတ် နောက်ဆုံးလှူရက်ကို စစ်ဆေးပါ။"
+
+#: donors/views.py:59
+msgid "Please update your blood group before booking."
+msgstr "အချိန်ချိန်းမတိုင်မီ သင်၏သွေးအုပ်စုကို ဖြည့်ပါ။"
+
+#: donors/views.py:70
+msgid "You already have an upcoming appointment."
+msgstr "သင့်တွင် နောက်လာမည့်အချိန်ချိန်းရှိပြီးသား ဖြစ်သည်။"
+
+#: donors/views.py:90
+#, fuzzy
+#| msgid "No appointments yet."
+msgid "No appointment locations available."
+msgstr "အချိန်ချိန်းမရှိသေးပါ။"
+
+#: donors/views.py:114
+msgid "You already have an appointment at this time."
+msgstr "ဤအချိန်တွင် အချိန်ချိန်းရှိပြီးသား ဖြစ်သည်။"
+
+#: donors/views.py:119
+msgid "Appointment booked successfully. Await admin approval."
+msgstr "အချိန်ချိန်းအောင်မြင်သည်။ အဒမင်အတည်ပြုမှုကို စောင့်ပါ။"
+
+#: donors/views.py:169 donors/views.py:189 donors/views.py:204
+#: donors/views.py:231 donors/views.py:281
+msgid "Only donors can access this page."
+msgstr "သွေးလှူရှင်များသာ ဤစာမျက်နှာကို ဝင်ရောက်နိုင်သည်။"
+
+#: donors/views.py:214 donors/views.py:291
+msgid "Appointment not found."
+msgstr "အချိန်ချိန်း မတွေ့ပါ။"
+
+#: donors/views.py:218
+msgid "Only deferred or no-show appointments can be rescheduled."
+msgstr "ရွှေ့ဆိုင်း သို့မဟုတ် မလာခဲ့သော အချိန်ချိန်းများသာ ပြန်ချိန်းနိုင်သည်။"
+
+#: donors/views.py:223
+msgid "Please book a new appointment to reschedule."
+msgstr "ပြန်ချိန်းရန် အချိန်ချိန်းအသစ် ပြုလုပ်ပါ။"
+
+#: donors/views.py:295
+msgid "Only pending or approved appointments can be cancelled."
+msgstr "စောင့်ဆိုင်းနေ သို့မဟုတ် အတည်ပြုပြီးသော အချိန်ချိန်းများသာ ပယ်ဖျက်နိုင်သည်။"
+
+#: donors/views.py:300
+msgid "Appointment cancelled successfully."
+msgstr "အချိန်ချိန်းကို ပယ်ဖျက်ပြီးပါပြီ။"
+
+#: requests_app/forms.py:14
+msgid "Hospital"
+msgstr "ဆေးရုံ"
+
+#: requests_app/forms.py:15
+msgid "Select hospital"
+msgstr "ဆေးရုံ ရွေးရန်"
+
+#: requests_app/forms.py:42 requests_app/models.py:48
+msgid "Needed date cannot be in the past."
+msgstr "လိုအပ်သည့်ရက်သည် အတိတ်ဖြစ်၍ မရပါ။"
+
+#: requests_app/models.py:14
+msgid "Open"
+msgstr "ဖွင့်ထား"
+
+#: requests_app/models.py:15 requests_app/models.py:58
+msgid "Fulfilled"
+msgstr "ဖြည့်ဆည်းပြီး"
+
+#: requests_app/models.py:56 templates/requests_app/open_requests.html:43
+msgid "Pledged"
+msgstr "pledge လုပ်ပြီး"
+
+#: requests_app/models.py:57
+msgid "Withdrawn"
+msgstr "ရုပ်သိမ်းပြီး"
+
+#: requests_app/views.py:17
+msgid "Only requesters can create blood requests."
+msgstr "အလှူခံသူများသာ သွေးအလှူခံတင်နိုင်သည်။"
+
+#: requests_app/views.py:21
+msgid "Please verify your email before creating a request."
+msgstr "အလှူခံမတင်မီ အီးမေးလ်အတည်ပြုပါ။"
+
+#: requests_app/views.py:34
+msgid ""
+"You already have 3 open requests. Please close one before creating another."
+msgstr "ဖွင့်ထားသော အလှူခံ ၃ ခုရှိပြီးဖြစ်သည်။ တစ်ခုကိုပိတ်ပြီးမှ ထပ်တင်ပါ။"
+
+#: requests_app/views.py:41
+msgid ""
+"No hospitals are available now. Please ask admin to add hospitals first."
+msgstr "လက်ရှိ ရွေးချယ်ရန် ဆေးရုံမရှိသေးပါ။ Admin ဘက်မှ ဆေးရုံများ အရင်ထည့်ပေးရန် တောင်းဆိုပါ။"
+
+#: requests_app/views.py:51
+msgid "Blood request created successfully."
+msgstr "သွေးအလှူခံ တင်ပြီးပါပြီ။"
+
+#: requests_app/views.py:62
+msgid "Only requesters can view this page."
+msgstr "အလှူခံသူများသာ ဤစာမျက်နှာကို ဝင်ရောက်နိုင်သည်။"
+
+#: requests_app/views.py:110
+msgid "Only requesters can update requests."
+msgstr "အလှူခံသူများသာ အလှူခံကို ပြင်နိုင်သည်။"
+
+#: requests_app/views.py:120 staffpanel/views.py:75 staffpanel/views.py:95
+msgid "Invalid status update."
+msgstr "အခြေအနေပြောင်းလဲမှု မမှန်ကန်ပါ။"
+
+#: requests_app/views.py:125 staffpanel/views.py:93
+msgid "Request status updated."
+msgstr "အလှူခံ အခြေအနေပြောင်းပြီးပါပြီ။"
+
+#: requests_app/views.py:133
+msgid "Only donors can pledge to requests."
+msgstr "သွေးလှူရှင်သာ အလှူခံကို pledge ပေးနိုင်သည်။"
+
+#: requests_app/views.py:137
+msgid "Please verify your email and NRC before pledging."
+msgstr "pledge ပေးရန် အီးမေးလ်နှင့် NRC ကို အတည်ပြုပါ။"
+
+#: requests_app/views.py:147
+msgid "Donor profile not found."
+msgstr "လှူဒါန်းသူ ပရိုဖိုင် မတွေ့ပါ။"
+
+#: requests_app/views.py:151 templates/requests_app/open_requests.html:58
+#, fuzzy
+#| msgid "Add your blood group to book appointments."
+msgid "Add your blood group in profile to pledge."
+msgstr "အချိန်ချိန်းရန် သင်၏သွေးအုပ်စုကို ထည့်ပါ။"
+
+#: requests_app/views.py:155 templates/requests_app/open_requests.html:56
+msgid "Only compatible blood groups can pledge to this request."
+msgstr "ကိုက်ညီသော သွေးအုပ်စုများသာ ဒီတောင်းဆိုချက်ကို ကူညီရန် စာရင်းသွင်းနိုင်သည်။"
+
+#: requests_app/views.py:166
+msgid "Pledge saved. The requester will contact you."
+msgstr "Pledge ကို သိမ်းဆည်းပြီးပါပြီ။ အလှူခံက သင့်ကို ဆက်သွယ်ပါမည်။"
+
+#: requests_app/views.py:174
+msgid "Only donors can update pledges."
+msgstr "သွေးလှူရှင်သာ pledge ကို ပြင်နိုင်သည်။"
+
+#: requests_app/views.py:185
+msgid "Pledge not found."
+msgstr "Pledge မတွေ့ပါ။"
+
+#: requests_app/views.py:190
+msgid "Pledge withdrawn."
+msgstr "Pledge ကို ရုပ်သိမ်းပြီးပါပြီ။"
+
+#: staffpanel/decorators.py:14
+msgid "Admin access only."
+msgstr "အဒမင်သာ ဝင်ရောက်နိုင်သည်။"
+
+#: staffpanel/forms.py:30
+msgid "Confirm password"
+msgstr "စကားဝှက် အတည်ပြုရန်"
+
+#: staffpanel/forms.py:39
+msgid "Passwords do not match."
+msgstr "စကားဝှက်များ မကိုက်ညီပါ။"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:7
+msgid "Appointment queue"
+msgstr "အချိန်ချိန်း စောင့်ဆိုင်းစာရင်း"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:8
+#: staffpanel/templates/staffpanel/request_queue.html:8
+#: staffpanel/templates/staffpanel/stock_overview.html:8
+#: staffpanel/templates/staffpanel/user_detail.html:21
+#: staffpanel/templates/staffpanel/user_directory.html:10
+#: staffpanel/templates/staffpanel/user_form.html:14
+#: staffpanel/templates/staffpanel/verification_queue.html:8
+#: templates/donors/donation_history.html:8
+msgid "Back"
+msgstr "ပြန်သွားရန်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:15
+#: templates/donors/appointments.html:14
+msgid "Date"
+msgstr "ရက်စွဲ"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:17
+#: templates/donors/appointments.html:16
+#: templates/donors/donation_history.html:31
+#: templates/donors/donation_history.html:79
+msgid "Location"
+msgstr "နေရာ"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:18
+#: staffpanel/templates/staffpanel/request_queue.html:24
+#: staffpanel/templates/staffpanel/user_detail.html:35
+#: staffpanel/templates/staffpanel/user_directory.html:45
+#: templates/donors/appointments.html:17
+#: templates/requests_app/my_requests.html:24
+msgid "Status"
+msgstr "အခြေအနေ"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:19
+#: staffpanel/templates/staffpanel/stock_overview.html:16
+#: staffpanel/templates/staffpanel/verification_queue.html:17
+msgid "Action"
+msgstr "လုပ်ဆောင်ချက်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:39
+msgid "Select action"
+msgstr "လုပ်ဆောင်ချက် ရွေးရန်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:40
+msgid "Approve"
+msgstr "အတည်ပြု"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:41
+msgid "Mark donated"
+msgstr "သွေးလှူပြီးဟု မှတ်တမ်းတင်ရန်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:42
+msgid "Mark no show"
+msgstr "မလာခဲ့ဟု မှတ်တမ်းတင်ရန်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:43
+msgid "Mark deferred"
+msgstr "ရွှေ့ဆိုင်းဟု မှတ်တမ်းတင်ရန်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:44
+msgid "Reject"
+msgstr "ငြင်းပယ်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:46
+#: staffpanel/templates/staffpanel/stock_overview.html:27
+msgid "Update"
+msgstr "ပြင်ဆင်"
+
+#: staffpanel/templates/staffpanel/appointment_queue.html:53
+#: templates/donors/appointments.html:48
+msgid "No appointments yet."
+msgstr "အချိန်ချိန်းမရှိသေးပါ။"
+
+#: staffpanel/templates/staffpanel/dashboard.html:8
+#: templates/accounts/dashboard.html:44
+#: templates/accounts/dashboard_admin.html:11
+msgid "Staff panel"
+msgstr "ဝန်ထမ်းပန်နယ်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:9
+msgid "Manage verification, appointments, requests, and blood stock."
+msgstr "အတည်ပြုခြင်း၊ အချိန်ချိန်းခြင်း၊ တောင်းဆိုမှုများနှင့် သွေးစတော့ကို စီမံရန်။"
+
+#: staffpanel/templates/staffpanel/dashboard.html:14
+msgid "Users"
+msgstr "အသုံးပြုသူများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:17
+#: staffpanel/templates/staffpanel/user_directory.html:16
+#: templates/home_admin.html:20
+msgid "Total users"
+msgstr "အသုံးပြုသူ စုစုပေါင်း"
+
+#: staffpanel/templates/staffpanel/dashboard.html:19
+#: templates/home_admin.html:16
+msgid "View users"
+msgstr "အသုံးပြုသူများ ကြည့်ရန်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:22
+#: staffpanel/templates/staffpanel/user_directory.html:20
+#: staffpanel/templates/staffpanel/user_directory.html:35
+#: templates/home_admin.html:24
+msgid "Donors"
+msgstr "သွေးလှူရှင်များ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:24
+msgid "View donors"
+msgstr "လှူဒါန်းသူများကြည့်ရန်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:27
+#: staffpanel/templates/staffpanel/user_directory.html:24
+#: staffpanel/templates/staffpanel/user_directory.html:36
+#: templates/home_admin.html:28
+msgid "Requesters"
+msgstr "သွေးအလှူခံသူများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:29
+msgid "View requesters"
+msgstr "တောင်းဆိုသူများကြည့်ရန်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:35
+msgid "Queues"
+msgstr "အလုပ်စီတန်းများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:38
+#: templates/home_admin.html:40
+msgid "Pending NRC verifications"
+msgstr "NRC အတည်ပြုရန် စောင့်ဆိုင်းမှုများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:40
+#: staffpanel/templates/staffpanel/dashboard.html:45
+msgid "Review"
+msgstr "စစ်ဆေးရန်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:43
+#: templates/home_admin.html:44
+msgid "Pending appointments"
+msgstr "စောင့်ဆိုင်းအချိန်ချိန်းများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:48
+#: templates/accounts/dashboard.html:22
+#: templates/accounts/dashboard_donor.html:28
+#: templates/accounts/dashboard_requester.html:28 templates/home.html:45
+#: templates/home_admin.html:48 templates/home_donor.html:143
+#: templates/home_requester.html:26 templates/home_requester.html:43
+#: templates/requests_app/open_requests.html:7
+msgid "Open requests"
+msgstr "ဖွင့်ထားသော အလှူခံများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:50
+msgid "Manage"
+msgstr "စီမံရန်"
+
+#: staffpanel/templates/staffpanel/dashboard.html:53
+msgid "Low stock groups"
+msgstr "စတော့နည်းသည့် အုပ်စုများ"
+
+#: staffpanel/templates/staffpanel/dashboard.html:55
+msgid "View stock"
+msgstr "စတော့ကြည့်ရန်"
+
+#: staffpanel/templates/staffpanel/request_queue.html:7
+#: templates/requests_app/open_requests.html:11
+msgid "Request queue"
+msgstr "အလှူခံ စောင့်ဆိုင်းစာရင်း"
+
+#: staffpanel/templates/staffpanel/request_queue.html:18
+#: staffpanel/templates/staffpanel/stock_overview.html:15
+#: templates/donors/donation_history.html:78
+#: templates/requests_app/my_requests.html:18
+#: templates/requests_app/open_requests.html:23
+msgid "Units"
+msgstr "ယူနစ်"
+
+#: staffpanel/templates/staffpanel/request_queue.html:19 templates/home.html:88
+#: templates/home_donor.html:155 templates/home_public.html:39
+#: templates/home_requester.html:63 templates/requests_app/my_requests.html:19
+#: templates/requests_app/open_requests.html:24
+msgid "Needed by"
+msgstr "လိုအပ်သည့်နေ့"
+
+#: staffpanel/templates/staffpanel/request_queue.html:21
+#: templates/requests_app/my_requests.html:21
+#: templates/requests_app/open_requests.html:26
+msgid "Notes"
+msgstr "မှတ်ချက်"
+
+#: staffpanel/templates/staffpanel/request_queue.html:29
+#: templates/requests_app/my_requests.html:30
+msgid "Mark fulfilled"
+msgstr "ပြီးဆုံးအဖြစ်မှတ်ရန်"
+
+#: staffpanel/templates/staffpanel/request_queue.html:34
+#: templates/donors/appointments.html:37
+#: templates/requests_app/my_requests.html:34
+msgid "Cancel"
+msgstr "ဖျက်ရန်"
+
+#: staffpanel/templates/staffpanel/request_queue.html:41
+msgid "No requests yet."
+msgstr "အလှူခံမရှိသေးပါ။"
+
+#: staffpanel/templates/staffpanel/stock_overview.html:7
+#: templates/home_admin.html:72
+msgid "Blood stock"
+msgstr "သွေးစတော့"
+
+#: staffpanel/templates/staffpanel/stock_overview.html:14
+#: staffpanel/templates/staffpanel/user_detail.html:85
+#: templates/donors/donation_history.html:22
+#: templates/donors/donation_history.html:77
+msgid "Blood group"
+msgstr "သွေးအုပ်စု"
+
+#: staffpanel/templates/staffpanel/stock_overview.html:34
+msgid "No stock data yet."
+msgstr "စတော့ဒေတာ မရှိသေးပါ။"
+
+#: staffpanel/templates/staffpanel/user_detail.html:8
+msgid "User details"
+msgstr "အသုံးပြုသူ အသေးစိတ်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:12
+#: staffpanel/templates/staffpanel/user_directory.html:79
+#: staffpanel/templates/staffpanel/verification_queue.html:30
+msgid "Edit"
+msgstr "ပြင်ရန်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:16
+msgid "Deactivate user"
+msgstr "အသုံးပြုသူ ပိတ်ရန်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:18
+msgid "Reactivate user"
+msgstr "အသုံးပြုသူ ပြန်ဖွင့်ရန်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:38
+#: staffpanel/templates/staffpanel/user_directory.html:58
+msgid "Active"
+msgstr "အသက်ဝင်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:40
+#: staffpanel/templates/staffpanel/user_directory.html:60
+msgid "Inactive"
+msgstr "ပိတ်ထား"
+
+#: staffpanel/templates/staffpanel/user_detail.html:45
+#: staffpanel/templates/staffpanel/user_directory.html:46
+#: templates/accounts/verify_email_done.html:6
+msgid "Email verified"
+msgstr "အီးမေးလ်အတည်ပြု"
+
+#: staffpanel/templates/staffpanel/user_detail.html:47
+#: staffpanel/templates/staffpanel/user_detail.html:53
+#: staffpanel/templates/staffpanel/user_directory.html:65
+#: staffpanel/templates/staffpanel/user_directory.html:72
+msgid "Yes"
+msgstr "အတည်ပြုပြီး"
+
+#: staffpanel/templates/staffpanel/user_detail.html:47
+#: staffpanel/templates/staffpanel/user_detail.html:53
+#: staffpanel/templates/staffpanel/user_directory.html:67
+#: staffpanel/templates/staffpanel/user_directory.html:74
+msgid "No"
+msgstr "မဟုတ်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:51
+#: staffpanel/templates/staffpanel/user_directory.html:47
+msgid "NRC verified"
+msgstr "NRC အတည်ပြု"
+
+#: staffpanel/templates/staffpanel/user_detail.html:57
+#: staffpanel/templates/staffpanel/user_directory.html:48
+msgid "Joined"
+msgstr "စတင်သည့်ရက်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:63
+msgid "Personal info"
+msgstr "ကိုယ်ရေးကိုယ်တာ အချက်အလက်များ"
+
+#: staffpanel/templates/staffpanel/user_detail.html:82
+#: templates/donors/profile.html:9
+msgid "Donor profile"
+msgstr "သွေးလှူရှင် ပရိုဖိုင်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:89
+msgid "Weight (kg)"
+msgstr "အလေးချိန် (ကီလိုဂရမ်)"
+
+#: staffpanel/templates/staffpanel/user_detail.html:93
+msgid "Phone"
+msgstr "ဖုန်း"
+
+#: staffpanel/templates/staffpanel/user_detail.html:97
+msgid "Last donation date"
+msgstr "နောက်ဆုံး သွေးလှူရက်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:107
+#: templates/home_donor.html:26
+msgid "Eligibility"
+msgstr "အရည်အချင်း"
+
+#: staffpanel/templates/staffpanel/user_detail.html:110
+#: templates/home_donor.html:34
+msgid "Eligible to donate"
+msgstr "သွေးလှူနိုင်သည်"
+
+#: staffpanel/templates/staffpanel/user_detail.html:112
+msgid "Not eligible"
+msgstr "မသင့်တော်ပါ"
+
+#: staffpanel/templates/staffpanel/user_detail.html:118 templates/base.html:33
+#: templates/home_admin.html:64
+msgid "Appointments"
+msgstr "အချိန်ချိန်းများ"
+
+#: staffpanel/templates/staffpanel/user_detail.html:122
+msgid "Donations"
+msgstr "လှူဒါန်းမှုများ"
+
+#: staffpanel/templates/staffpanel/user_detail.html:132
+msgid "Requester stats"
+msgstr "တောင်းဆိုသူ စာရင်းကိန်း"
+
+#: staffpanel/templates/staffpanel/user_detail.html:135
+msgid "Total requests"
+msgstr "စုစုပေါင်း တောင်းဆိုချက်များ"
+
+#: staffpanel/templates/staffpanel/user_directory.html:7 templates/base.html:32
+msgid "User directory"
+msgstr "အသုံးပြုသူစာရင်း"
+
+#: staffpanel/templates/staffpanel/user_directory.html:9
+#: staffpanel/templates/staffpanel/user_form.html:11
+msgid "Add user"
+msgstr "အသုံးပြုသူ ထည့်ရန်"
+
+#: staffpanel/templates/staffpanel/user_directory.html:28
+#: staffpanel/templates/staffpanel/user_directory.html:37
+msgid "Admins"
+msgstr "အက်ဒမင်များ"
+
+#: staffpanel/templates/staffpanel/user_directory.html:34
+#: templates/donors/donation_history.html:24
+#: templates/donors/donation_history.html:33
+msgid "All"
+msgstr "အားလုံး"
+
+#: staffpanel/templates/staffpanel/user_directory.html:42
+msgid "Name"
+msgstr "အမည်"
+
+#: staffpanel/templates/staffpanel/user_directory.html:49
+msgid "Actions"
+msgstr "လုပ်ဆောင်ချက်များ"
+
+#: staffpanel/templates/staffpanel/user_directory.html:83
+msgid "No users found."
+msgstr "အသုံးပြုသူ မတွေ့ပါ။"
+
+#: staffpanel/templates/staffpanel/user_form.html:9
+msgid "Edit user"
+msgstr "အသုံးပြုသူ ပြင်ရန်"
+
+#: staffpanel/templates/staffpanel/user_form.html:23
+msgid "Account details"
+msgstr "အကောင့်အချက်အလက်များ"
+
+#: staffpanel/templates/staffpanel/user_form.html:39
+msgid "Donor profile (optional)"
+msgstr "လှူဒါန်းသူ ပရိုဖိုင် (မလိုအပ်ပါ)"
+
+#: staffpanel/templates/staffpanel/user_form.html:40
+msgid "Fill this section only for donors."
+msgstr "လှူဒါန်းသူများအတွက်သာ ဒီအပိုင်းကို ဖြည့်ပါ။"
+
+#: staffpanel/templates/staffpanel/user_form.html:60
+#: templates/accounts/profile.html:32 templates/donors/profile.html:38
+msgid "Save changes"
+msgstr "သိမ်းရန်"
+
+#: staffpanel/templates/staffpanel/user_form.html:62
+msgid "Create user"
+msgstr "အသုံးပြုသူ ဖန်တီးရန်"
+
+#: staffpanel/templates/staffpanel/verification_queue.html:7
+msgid "NRC verification queue"
+msgstr "NRC အတည်ပြု စောင့်ဆိုင်းစာရင်း"
+
+#: staffpanel/templates/staffpanel/verification_queue.html:16
+msgid "NRC"
+msgstr "NRC"
+
+#: staffpanel/templates/staffpanel/verification_queue.html:28
+msgid "Verify"
+msgstr "အတည်ပြု"
+
+#: staffpanel/templates/staffpanel/verification_queue.html:36
+msgid "No pending verifications."
+msgstr "စစ်ဆေးရန် မရှိပါ။"
+
+#: staffpanel/views.py:48
+msgid "NRC verified successfully."
+msgstr "NRC အတည်ပြုပြီးပါပြီ။"
+
+#: staffpanel/views.py:52
+msgid "NRC verification removed."
+msgstr "NRC အတည်ပြုမှု ပယ်ဖျက်ပြီးပါပြီ။"
+
+#: staffpanel/views.py:54
+msgid "Invalid action."
+msgstr "မမှန်ကန်သော လုပ်ဆောင်ချက်။"
+
+#: staffpanel/views.py:72
+msgid "Appointment updated."
+msgstr "အချိန်ချိန်းကို ပြင်ဆင်ပြီးပါပြီ။"
+
+#: staffpanel/views.py:116
+msgid "Units must be a number."
+msgstr "ယူနစ်သည် ဂဏန်းဖြစ်ရမည်။"
+
+#: staffpanel/views.py:119
+msgid "Units cannot be negative."
+msgstr "ယူနစ်သည် အနှုတ်မဖြစ်နိုင်ပါ။"
+
+#: staffpanel/views.py:123
+msgid "Stock updated."
+msgstr "စတော့ကို ပြင်ဆင်ပြီးပါပြီ။"
+
+#: staffpanel/views.py:194
+msgid "User created successfully."
+msgstr "အသုံးပြုသူကို ဖန်တီးပြီးပါပြီ။"
+
+#: staffpanel/views.py:227
+msgid "User updated successfully."
+msgstr "အသုံးပြုသူကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။"
+
+#: staffpanel/views.py:249
+msgid "User reactivated."
+msgstr "အသုံးပြုသူကို ပြန်ဖွင့်ပါပြီ။"
+
+#: staffpanel/views.py:251
+msgid "User deactivated."
+msgstr "အသုံးပြုသူကို ပိတ်ထားပါပြီ။"
+
+#: templates/accounts/dashboard.html:6
+msgid "Dashboard"
+msgstr "ဒါရှ်ဘုတ်"
+
+#: templates/accounts/dashboard.html:7
+#, python-format
+msgid "Welcome %(user.email)s · Role: %(user.role)s"
+msgstr "ကြိုဆိုပါတယ် %(user.email)s · အခန်းကဏ္ဍ: %(user.role)s"
+
+#: templates/accounts/dashboard.html:12
+#: templates/accounts/dashboard_donor.html:18 templates/home_donor.html:12
+msgid "Update profile"
+msgstr "ပရိုဖိုင်ပြင်ရန်"
+
+#: templates/accounts/dashboard.html:13
+#: templates/accounts/dashboard_donor.html:19
+msgid "Keep your blood group, weight, and donation history up to date."
+msgstr "သွေးအုပ်စု၊ ကိုယ်အလေးချိန်နှင့် လှူဒါန်းမှုမှတ်တမ်းကို နောက်ဆုံးထားပါ။"
+
+#: templates/accounts/dashboard.html:14
+#: templates/accounts/dashboard_donor.html:20 templates/home.html:37
+msgid "Edit profile"
+msgstr "ပရိုဖိုင်ပြင်ရန်"
+
+#: templates/accounts/dashboard.html:17
+#: templates/accounts/dashboard_donor.html:23 templates/base.html:23
+#: templates/donors/book_appointment.html:8
+#: templates/donors/book_appointment.html:128 templates/home_donor.html:11
+msgid "Book appointment"
+msgstr "အချိန်ချိန်းရန်"
+
+#: templates/accounts/dashboard.html:18
+#: templates/accounts/dashboard_donor.html:24
+msgid "Schedule a donation appointment quickly."
+msgstr "သွေးလှူအချိန်ချိန်းကို အမြန်ချိန်းပါ။"
+
+#: templates/accounts/dashboard.html:19
+#: templates/accounts/dashboard_donor.html:25 templates/home.html:42
+msgid "Book now"
+msgstr "အခုချိန်းရန်"
+
+#: templates/accounts/dashboard.html:23
+#: templates/accounts/dashboard_donor.html:29
+#, fuzzy
+#| msgid "See active requests filtered by your blood group."
+msgid "See blood requests that match your blood group."
+msgstr "သင်၏သွေးအုပ်စုနှင့်ကိုက်ညီသည့် အလှူခံများကိုကြည့်နိုင်သည်။"
+
+#: templates/accounts/dashboard.html:24
+#: templates/accounts/dashboard_donor.html:30 templates/home.html:47
+msgid "View requests"
+msgstr "အလှူခံများကြည့်ရန်"
+
+#: templates/accounts/dashboard.html:28
+#: templates/accounts/dashboard_requester.html:18 templates/base.html:28
+#: templates/home.html:60 templates/home_requester.html:33
+msgid "Create request"
+msgstr "အလှူခံတင်ရန်"
+
+#: templates/accounts/dashboard.html:29
+#: templates/accounts/dashboard_requester.html:19
+#, fuzzy
+#| msgid "Post a new request with hospital details."
+msgid "Submit a new blood request with details."
+msgstr "ဆေးရုံအသေးစိတ်များနှင့် အလှူခံအသစ် တင်နိုင်သည်။"
+
+#: templates/accounts/dashboard.html:30
+#: templates/accounts/dashboard_requester.html:20
+#: templates/home_requester.html:35
+msgid "Create now"
+msgstr "အခုပဲ ဖန်တီးရန်"
+
+#: templates/accounts/dashboard.html:33
+#: templates/accounts/dashboard_requester.html:23
+#: templates/home_requester.html:38 templates/requests_app/my_requests.html:7
+#, fuzzy
+#| msgid "My Requests"
+msgid "My requests"
+msgstr "အလှူခံများ"
+
+#: templates/accounts/dashboard.html:34
+#: templates/accounts/dashboard_requester.html:24
+#, fuzzy
+#| msgid "Track your requests"
+msgid "Track the status of your requests."
+msgstr "အလှူခံများကို စောင့်ကြည့်ရန်"
+
+#: templates/accounts/dashboard.html:35
+#: templates/accounts/dashboard_requester.html:25 templates/home.html:65
+#: templates/home_requester.html:40
+msgid "View my requests"
+msgstr "ကိုယ့်အလှူခံများကြည့်ရန်"
+
+#: templates/accounts/dashboard.html:39
+#: templates/accounts/dashboard_admin.html:16
+msgid "Admin tools"
+msgstr "အဒမင်ကိရိယာများ"
+
+#: templates/accounts/dashboard.html:40
+msgid "Use Django admin to manage users, donors, and requests."
+msgstr "အသုံးပြုသူ၊ သွေးလှူရှင်နှင့် အလှူခံများကို စီမံရန် Django admin ကို အသုံးပြုပါ။"
+
+#: templates/accounts/dashboard.html:41
+#: templates/accounts/dashboard_admin.html:18 templates/base.html:34
+msgid "Open admin"
+msgstr "အဒမင်ဖွင့်ရန်"
+
+#: templates/accounts/dashboard.html:45
+#, fuzzy
+#| msgid "Verify NRC, approve appointments, and manage stock."
+msgid "Verify users, approve appointments, and manage stock."
+msgstr "NRC အတည်ပြုခြင်း၊ အချိန်ချိန်းအတည်ပြုခြင်း နှင့် စတော့စီမံခန့်ခွဲခြင်း။"
+
+#: templates/accounts/dashboard.html:46
+#: templates/accounts/dashboard_admin.html:13
+msgid "Open staff panel"
+msgstr "ဝန်ထမ်းပန်နယ် ဖွင့်ရန်"
+
+#: templates/accounts/dashboard_admin.html:6
+msgid "Admin dashboard"
+msgstr "အဒမင် ဒါရှ်ဘုတ်"
+
+#: templates/accounts/dashboard_admin.html:7
+#, fuzzy, python-format
+#| msgid "Welcome, %(user_name)s."
+msgid "Welcome %(user.email)s · Admin"
+msgstr "ကြိုဆိုပါတယ် %(user_name)s။"
+
+#: templates/accounts/dashboard_admin.html:12
+msgid "Verify NRC, approve appointments, and manage stock."
+msgstr "NRC အတည်ပြုခြင်း၊ အချိန်ချိန်းအတည်ပြုခြင်း နှင့် စတော့စီမံခန့်ခွဲခြင်း။"
+
+#: templates/accounts/dashboard_admin.html:17
+msgid "Use Django admin for full data management."
+msgstr "ဒေတာအပြည့်အစုံ စီမံရန် Django admin ကို အသုံးပြုပါ။"
+
+#: templates/accounts/dashboard_donor.html:6
+msgid "Donor dashboard"
+msgstr "သွေးလှူရှင် ဒါရှ်ဘုတ်"
+
+#: templates/accounts/dashboard_donor.html:7
+#, fuzzy, python-format
+#| msgid "Welcome, %(user_name)s."
+msgid "Welcome %(user.email)s · Donor"
+msgstr "ကြိုဆိုပါတယ် %(user_name)s။"
+
+#: templates/accounts/dashboard_donor.html:10
+#: templates/accounts/dashboard_requester.html:10 templates/home_donor.html:17
+#: templates/home_requester.html:13
+msgid "Please verify your email to continue."
+msgstr "ဆက်လက်အသုံးပြုရန် အီးမေးလ်အတည်ပြုပါ။"
+
+#: templates/accounts/dashboard_donor.html:10
+#: templates/accounts/dashboard_requester.html:10 templates/home_donor.html:17
+#: templates/home_requester.html:13
+msgid "Resend"
+msgstr "ပြန်ပို့ရန်"
+
+#: templates/accounts/dashboard_requester.html:6
+msgid "Requester dashboard"
+msgstr "အလှူခံ ဒါရှ်ဘုတ်"
+
+#: templates/accounts/dashboard_requester.html:7
+#, fuzzy, python-format
+#| msgid "Welcome, requester."
+msgid "Welcome %(user.email)s · Requester"
+msgstr "အလှူခံ အဖြစ် ကြိုဆိုပါတယ်။"
+
+#: templates/accounts/dashboard_requester.html:29
+msgid "See public requests across Myanmar."
+msgstr "မြန်မာနိုင်ငံတစ်ဝှမ်းရှိ အလှူခံများကိုကြည့်နိုင်သည်။"
+
+#: templates/accounts/dashboard_requester.html:30
+#: templates/home_requester.html:45
+msgid "Browse"
+msgstr "ကြည့်ရှုရန်"
+
+#: templates/accounts/login.html:6
+msgid "Welcome back"
+msgstr "ပြန်လည်ကြိုဆိုပါတယ်"
+
+#: templates/accounts/login.html:7
+msgid "Use your email and password to sign in."
+msgstr "အီးမေးလ်နှင့် စကားဝှက်ဖြင့် ဝင်ရောက်ပါ။"
+
+#: templates/accounts/login.html:22 templates/base.html:71
+#: templates/registration/password_reset_complete.html:8
+msgid "Login"
+msgstr "ဝင်ရန်"
+
+#: templates/accounts/login.html:24
+msgid "Forgot password?"
+msgstr "စကားဝှက်မေ့သွားပါသလား"
+
+#: templates/accounts/login.html:25
+#: templates/accounts/verify_email_resend_public.html:6
+msgid "Resend verification email"
+msgstr "အတည်ပြုမေးလ် ပြန်ပို့ရန်"
+
+#: templates/accounts/profile.html:6 templates/base.html:37
+msgid "My Profile"
+msgstr "ကိုယ်ရေးအချက်အလက်"
+
+#: templates/accounts/profile.html:7
+msgid "Keep your details up to date."
+msgstr "သင့်အချက်အလက်များကို နောက်ဆုံးထားပါ။"
+
+#: templates/accounts/register.html:6
+msgid "Create your account"
+msgstr "အကောင့်ဖန်တီးရန်"
+
+#: templates/accounts/register.html:7
+msgid ""
+"Join as a donor or requester. Email verification and NRC verification are "
+"required for full access."
+msgstr "သွေးလှူရှင် သို့မဟုတ် အလှူခံအဖြစ် စာရင်းသွင်းပါ။ အီးမေးလ်နှင့် NRC အတည်ပြုမှုလိုအပ်သည်။"
+
+#: templates/accounts/register.html:19 templates/base.html:70
+msgid "Register"
+msgstr "စာရင်းသွင်းရန်"
+
+#: templates/accounts/verify_email_done.html:7
+msgid "Your email is verified. You can now continue using BloodConnect."
+msgstr "အီးမေးလ် အတည်ပြုပြီးပါပြီ။ BloodConnect ကို ဆက်လက်အသုံးပြုနိုင်ပါသည်။"
+
+#: templates/accounts/verify_email_done.html:8 templates/home.html:11
+msgid "Go to dashboard"
+msgstr "ဒါရှ်ဘုတ်သို့သွားရန်"
+
+#: templates/accounts/verify_email_invalid.html:6
+msgid "Verification failed"
+msgstr "အတည်ပြုမှု မအောင်မြင်ပါ"
+
+#: templates/accounts/verify_email_invalid.html:7
+msgid "The verification link is invalid or expired."
+msgstr "အတည်ပြုလင့်ခ် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။"
+
+#: templates/accounts/verify_email_invalid.html:8
+msgid "Resend verification"
+msgstr "အတည်ပြုမေးလ် ပြန်ပို့ရန်"
+
+#: templates/accounts/verify_email_resend_public.html:7
+msgid "Enter your email and we will resend the verification link."
+msgstr "သင့်အီးမေးလ်ကို ထည့်ပါ။ အတည်ပြုလင့်ခ်ကို ပြန်ပို့ပါမည်။"
+
+#: templates/accounts/verify_email_resend_public.html:14
+msgid "Send link"
+msgstr "လင့်ခ်ပို့ရန်"
+
+#: templates/accounts/verify_email_sent.html:6
+#: templates/registration/password_reset_done.html:6
+msgid "Check your email"
+msgstr "အီးမေးလ်ကို စစ်ဆေးပါ"
+
+#: templates/accounts/verify_email_sent.html:7
+msgid ""
+"We sent a verification link to your email address. Please open it to "
+"activate your account."
+msgstr "အီးမေးလ်အတည်ပြုလင့်ခ်ကို ပို့ပြီးပါပြီ။ အကောင့်အလုပ်လုပ်စေရန် ဖွင့်ပါ။"
+
+#: templates/accounts/verify_email_sent.html:8
+#: templates/registration/password_reset_done.html:8
+msgid "Back to login"
+msgstr "ဝင်ရောက်ရန် ပြန်သွားမည်"
+
+#: templates/base.html:21 templates/base.html:68
+msgid "Home"
+msgstr "ပင်မ"
+
+#: templates/base.html:24 templates/donors/appointments.html:7
+msgid "My appointments"
+msgstr "ကျွန်ုပ်၏ အချိန်ချိန်းများ"
+
+#: templates/base.html:25 templates/donors/donation_history.html:7
+#: templates/home_donor.html:115
+msgid "Donation history"
+msgstr "သွေးလှူမှတ်တမ်း"
+
+#: templates/base.html:26 templates/base.html:30 templates/base.html:35
+#: templates/base.html:69
+msgid "Open Requests"
+msgstr "ဖွင့်ထားသော အလှူခံများ"
+
+#: templates/base.html:29
+msgid "My Requests"
+msgstr "အလှူခံများ"
+
+#: templates/base.html:50 templates/base.html:83
+msgid "Change"
+msgstr "ပြောင်းရန်"
+
+#: templates/base.html:52
+msgid "Logout"
+msgstr "ထွက်ရန်"
+
+#: templates/base.html:59
+msgid "Signed in as"
+msgstr "ဝင်ထားသူ"
+
+#: templates/base.html:108
+msgid "BloodConnect · A secure, reliable blood donation platform."
+msgstr "BloodConnect · လုံခြုံစိတ်ချရသော သွေးလှူရေး ပလက်ဖောင်း။"
+
+msgid "Deactivate"
+msgstr "ပိတ်မည်"
+
+msgid "Reactivate"
+msgstr "ပြန်ဖွင့်မည်"
+
+msgid "Permanent delete"
+msgstr "အပြီးဖျက်မည်"
+
+msgid "This will permanently delete this user and related data. Continue?"
+msgstr "ဤအသုံးပြုသူနှင့် ဆက်စပ်ဒေတာအား အပြီးဖျက်မည်။ ဆက်လုပ်မလား?"
+
+msgid "You cannot permanently delete your own account."
+msgstr "သင့်ကိုယ်ပိုင်အကောင့်ကို အပြီးဖျက်၍ မရပါ။"
+
+msgid "User permanently deleted: %(email)s"
+msgstr "အသုံးပြုသူကို အပြီးဖျက်ပြီးပါပြီ: %(email)s"
+
+#: templates/donors/appointments.html:8
+msgid "Book new"
+msgstr "အသစ်ချိန်းရန်"
+
+#: templates/donors/appointments.html:18
+msgid "Created"
+msgstr "ဖန်တီးရက်"
+
+#: templates/donors/appointments.html:41
+msgid "Reschedule"
+msgstr "ပြန်ချိန်းရန်"
+
+#: templates/donors/book_appointment.html:9
+msgid "Choose a future date. Admin approval is required."
+msgstr "အနာဂတ်ရက်စွဲကိုရွေးပါ။ အဒမင်အတည်ပြုလိုအပ်သည်။"
+
+#: templates/donors/book_appointment.html:12
+msgid "Service hours"
+msgstr "ဝန်ဆောင်ချိန်"
+
+#: templates/donors/book_appointment.html:16
+msgid "Lunch break"
+msgstr "နေ့လယ်အနားယူချိန်"
+
+#: templates/donors/book_appointment.html:20
+msgid "Processing time"
+msgstr "လုပ်ငန်းချိန်"
+
+#: templates/donors/book_appointment.html:21
+#, python-format
+msgid "%(processing_minutes)s minutes"
+msgstr "%(processing_minutes)s မိနစ်"
+
+#: templates/donors/book_appointment.html:28
+msgid "Availability"
+msgstr "ရရှိနိုင်မှု"
+
+#: templates/donors/book_appointment.html:34
+msgid "Capacity per slot"
+msgstr "အချိန်တစ်ခုစာ အများဆုံးလူအရေအတွက်"
+
+#: templates/donors/book_appointment.html:38
+#: templates/donors/book_appointment.html:53
+msgid "Available"
+msgstr "ရနိုင်"
+
+#: templates/donors/book_appointment.html:39
+#: templates/donors/book_appointment.html:57
+#: templates/donors/book_appointment.html:76
+#: templates/donors/book_appointment.html:79
+msgid "Booked"
+msgstr "ချိန်းပြီး"
+
+#: templates/donors/book_appointment.html:40
+#: templates/donors/book_appointment.html:70
+msgid "Unavailable"
+msgstr "မရနိုင်"
+
+#: templates/donors/book_appointment.html:56
+#: templates/donors/book_appointment.html:75
+msgid "Spots left"
+msgstr "လွတ်နေသေးသော နေရာများ"
+
+#: templates/donors/book_appointment.html:68
+msgid "Full"
+msgstr "ပြည့်ပြီး"
+
+#: templates/donors/book_appointment.html:78
+msgid "Time passed"
+msgstr "အချိန်ကုန်သွားပြီ"
+
+#: templates/donors/book_appointment.html:90
+msgid "Selected time"
+msgstr "ရွေးထားသော အချိန်"
+
+#: templates/donors/book_appointment.html:90
+#: templates/donors/book_appointment.html:174
+msgid "None"
+msgstr "မရွေးထား"
+
+#: templates/donors/book_appointment.html:93
+msgid "No slots available for this date."
+msgstr "ရွေးထားသောရက်အတွက် အချိန်ချိန်းရနိုင်သည့်အချိန် မရှိပါ။"
+
+#: templates/donors/book_appointment.html:96
+msgid "Next available day"
+msgstr "နောက်ထပ် ရနိုင်သောနေ့"
+
+#: templates/donors/book_appointment.html:130
+msgid "Tip: Change the date to see available slots instantly."
+msgstr "အကြံပြုချက် - ရက်စွဲပြောင်းပြီး အချိန်များကို ချက်ချင်းကြည့်နိုင်သည်။"
+
+#: templates/donors/donation_history.html:14
+msgid "From"
+msgstr "မှ"
+
+#: templates/donors/donation_history.html:18
+msgid "To"
+msgstr "ထိ"
+
+#: templates/donors/donation_history.html:41
+msgid "Apply"
+msgstr "အသုံးချမည်"
+
+#: templates/donors/donation_history.html:42
+msgid "Clear"
+msgstr "ရှင်းမယ်"
+
+#: templates/donors/donation_history.html:48
+msgid "Total donations"
+msgstr "စုစုပေါင်း လှူဒါန်းမှု"
+
+#: templates/donors/donation_history.html:52
+msgid "Total units"
+msgstr "စုစုပေါင်း ယူနစ်"
+
+#: templates/donors/donation_history.html:56 templates/home_donor.html:52
+msgid "Last donation"
+msgstr "နောက်ဆုံးလှူရက်"
+
+#: templates/donors/donation_history.html:64 templates/home_donor.html:69
+msgid "Next eligible"
+msgstr "နောက်ထပ်လှူနိုင်မည့်နေ့"
+
+#: templates/donors/donation_history.html:68 templates/home_donor.html:74
+msgid "Now"
+msgstr "ယခု"
+
+#: templates/donors/donation_history.html:76
+msgid "Donation date"
+msgstr "လှူဒါန်းရက်"
+
+#: templates/donors/donation_history.html:80
+msgid "Appointment"
+msgstr "အချိန်ချိန်း"
+
+#: templates/donors/donation_history.html:105 templates/home_donor.html:136
+msgid "No donation history yet."
+msgstr "သွေးလှူမှတ်တမ်း မရှိသေးပါ။"
+
+#: templates/donors/profile.html:10
+msgid "Your information helps match you to requests."
+msgstr "သင့်အချက်အလက်များက သင့်ကို အလှူခံများနှင့် ကိုက်ညီစေပါသည်။"
+
+#: templates/donors/profile.html:37
+msgid "Leave last donation date empty if you have never donated before."
+msgstr "နောက်ဆုံးလှူရက်မရှိပါက အလွတ်ထားနိုင်သည်။"
+
+#: templates/home.html:7 templates/home_public.html:7
+msgid "Save time. Save lives."
+msgstr "အချိန်သက်သာစေပါ။ အသက်ကယ်ပါ။"
+
+#: templates/home.html:8 templates/home_public.html:8
+msgid ""
+"BloodConnect connects verified donors and requesters across Myanmar with "
+"real-time eligibility checks and appointment tracking."
+msgstr ""
+"BloodConnect သည် မြန်မာနိုင်ငံတစ်ဝှမ်းရှိ အတည်ပြုသွေးလှူရှင်များနှင့် အလှူခံသူများကို အချိန်နှင့်တပြေးညီ "
+"စစ်ဆေးမှုများ၊ အချိန်ချိန်းစနစ်တို့ဖြင့် ချိတ်ဆက်ပေးသည်။"
+
+#: templates/home.html:13 templates/home_public.html:10
+msgid "Create an account"
+msgstr "အကောင့်ဖန်တီးရန်"
+
+#: templates/home.html:14 templates/home_public.html:11
+msgid "Sign in"
+msgstr "ဝင်ရန်"
+
+#: templates/home.html:19 templates/home_public.html:15
+msgid "Trust & safety"
+msgstr "ယုံကြည်မှုနှင့် လုံခြုံရေး"
+
+#: templates/home.html:21 templates/home_public.html:17
+msgid "NRC verification to reduce scams"
+msgstr "လိမ်လည်မှု လျော့ချရန် NRC အတည်ပြုခြင်း"
+
+#: templates/home.html:22 templates/home_public.html:19
+msgid "Donor eligibility checks (weight, last donation)"
+msgstr "သွေးလှူရှင်အရည်အချင်း စစ်ဆေးခြင်း (ကိုယ်အလေးချိန်၊ နောက်ဆုံးလှူသည့်ရက်)"
+
+#: templates/home.html:23
+msgid "Admin review for appointments and requests"
+msgstr "အချိန်ချိန်းနှင့် အလှူခံများကို အဒမင်စစ်ဆေးခြင်း"
+
+#: templates/home.html:24 templates/home_public.html:20
+msgid "Transparent blood stock tracking"
+msgstr "သွေးစတော့ကို ပွင့်လင်းစွာ စောင့်ကြည့်ခြင်း"
+
+#: templates/home.html:31
+msgid "For donors"
+msgstr "သွေးလှူရှင်များအတွက်"
+
+#: templates/home.html:35
+msgid "Update your profile"
+msgstr "ပရိုဖိုင်ကို ပြင်ဆင်ရန်"
+
+#: templates/home.html:36
+msgid ""
+"Add your blood group, weight, and last donation date for accurate "
+"eligibility."
+msgstr "သင်၏သွေးအုပ်စု၊ ကိုယ်အလေးချိန်၊ နောက်ဆုံးလှူရက်တို့ကို ထည့်သွင်းပါ။"
+
+#: templates/home.html:40
+msgid "Book an appointment"
+msgstr "အချိန်ချိန်းယူရန်"
+
+#: templates/home.html:41
+msgid "Schedule a donation date and wait for admin approval."
+msgstr "သွေးလှူရက်ကို ချိန်းပြီး အဒမင်အတည်ပြုရန် စောင့်ပါ။"
+
+#: templates/home.html:46
+msgid "See active requests filtered by your blood group."
+msgstr "သင်၏သွေးအုပ်စုနှင့်ကိုက်ညီသည့် အလှူခံများကိုကြည့်နိုင်သည်။"
+
+#: templates/home.html:54
+msgid "For requesters"
+msgstr "အလှူခံသူများအတွက်"
+
+#: templates/home.html:58
+msgid "Create a request"
+msgstr "အလှူခံတင်ရန်"
+
+#: templates/home.html:59
+msgid "Post urgent needs with hospital details for faster matching."
+msgstr "ဆေးရုံအသေးစိတ်နှင့်အတူ အရေးပေါ်လိုအပ်ချက်ကို တင်ပါ။"
+
+#: templates/home.html:63
+msgid "Track your requests"
+msgstr "အလှူခံများကို စောင့်ကြည့်ရန်"
+
+#: templates/home.html:64
+msgid "Monitor status and keep your contact information up to date."
+msgstr "အခြေအနေကို စောင့်ကြည့်ပြီး ဆက်သွယ်ရေးအချက်အလက်ကို နောက်ဆုံးထားပါ။"
+
+#: templates/home.html:68
+msgid "Verified community"
+msgstr "အတည်ပြုအသုံးပြုသူများ"
+
+#: templates/home.html:69
+msgid "Only verified NRC users can interact to reduce scams."
+msgstr "NRC အတည်ပြုထားသူများသာ အပြန်အလှန်လုပ်ဆောင်နိုင်သည်။"
+
+#: templates/home.html:76 templates/home_public.html:27
+#: templates/home_requester.html:51
+msgid "Open blood requests"
+msgstr "ဖွင့်ထားသော သွေးအလှူခံများ"
+
+#: templates/home.html:77 templates/home_donor.html:87
+#: templates/home_donor.html:116 templates/home_donor.html:144
+#: templates/home_public.html:28 templates/home_requester.html:52
+msgid "View all"
+msgstr "အားလုံးကြည့်ရန်"
+
+#: templates/home.html:87 templates/home_donor.html:154
+#: templates/home_public.html:38 templates/home_requester.html:62
+msgid "Units needed"
+msgstr "လိုအပ်သည့် ယူနစ်"
+
+#: templates/home.html:93 templates/home_donor.html:160
+#: templates/home_public.html:44 templates/home_requester.html:68
+#: templates/requests_app/open_requests.html:70
+msgid "No open requests right now."
+msgstr "လတ်တလော ဖွင့်ထားသော အလှူခံများမရှိပါ။"
+
+#: templates/home_admin.html:7
+msgid "Admin home"
+msgstr "အဒမင် ပင်မစာမျက်နှာ"
+
+#: templates/home_admin.html:8
+msgid ""
+"Monitor verification, appointments, requests, and blood stock in one place."
+msgstr "အတည်ပြုမှုများ၊ အချိန်ချိန်းများ၊ အလှူခံများ နှင့် သွေးစတော့ကို တစ်နေရာတည်းမှာ စောင့်ကြည့်နိုင်သည်။"
+
+#: templates/home_admin.html:15
+msgid "User overview"
+msgstr "အသုံးပြုသူ အကျဉ်းချုပ်"
+
+#: templates/home_admin.html:36
+msgid "Work queue"
+msgstr "လုပ်ရန်စာရင်း"
+
+#: templates/home_admin.html:56
+msgid "Quick actions"
+msgstr "အမြန်လုပ်ဆောင်ချက်များ"
+
+#: templates/home_admin.html:60
+msgid "NRC verifications"
+msgstr "NRC အတည်ပြုမှုများ"
+
+#: templates/home_admin.html:61 templates/home_admin.html:65
+#: templates/home_admin.html:69
+msgid "Open queue"
+msgstr "စောင့်ဆိုင်းစာရင်းဖွင့်ရန်"
+
+#: templates/home_admin.html:68
+msgid "Requests"
+msgstr "အလှူခံများ"
+
+#: templates/home_admin.html:73
+msgid "Manage stock"
+msgstr "စတော့စီမံရန်"
+
+#: templates/home_donor.html:7 templates/home_requester.html:7
+#, python-format
+msgid "Welcome, %(user_name)s."
+msgstr "ကြိုဆိုပါတယ် %(user_name)s။"
+
+#: templates/home_donor.html:8
+msgid ""
+"Keep your profile updated and book appointments to help patients quickly."
+msgstr "ပရိုဖိုင်ကို နောက်ဆုံးထားပြီး အချိန်ချိန်းယူခြင်းဖြင့် လူနာများကို အမြန်ကူညီနိုင်သည်။"
+
+#: templates/home_donor.html:29
+msgid "Eligible"
+msgstr "လှူနိုင်"
+
+#: templates/home_donor.html:29
+msgid "Ineligible"
+msgstr "မလှူနိုင်"
+
+#: templates/home_donor.html:36
+msgid "Not eligible yet"
+msgstr "ယခုအချိန်တွင် မလှူနိုင်သေးပါ"
+
+#: templates/home_donor.html:41
+msgid "Weight"
+msgstr "ကိုယ်အလေးချိန်"
+
+#: templates/home_donor.html:46
+msgid "Not provided"
+msgstr "မဖြည့်ထား"
+
+#: templates/home_donor.html:49
+msgid "Minimum 45 kg"
+msgstr "အနည်းဆုံး ၄၅ ကီလို"
+
+#: templates/home_donor.html:57
+msgid "No record"
+msgstr "မှတ်တမ်းမရှိ"
+
+#: templates/home_donor.html:62
+msgid "days ago"
+msgstr "ရက် အလို"
+
+#: templates/home_donor.html:64
+msgid "No previous donation"
+msgstr "အရင်လှူထားတာ မရှိပါ"
+
+#: templates/home_donor.html:77
+msgid "Based on last donation."
+msgstr "နောက်ဆုံးလှူရက်အပေါ် အခြေခံထားသည်။"
+
+#: templates/home_donor.html:86
+msgid "Upcoming appointments"
+msgstr "လာမည့် အချိန်ချိန်းများ"
+
+#: templates/home_donor.html:109
+msgid "No upcoming appointments."
+msgstr "လာမည့်အချိန်ချိန်း မရှိပါ။"
+
+#: templates/home_donor.html:125
+msgid "Unit(s)"
+msgstr "ယူနစ်"
+
+#: templates/home_donor.html:131
+msgid "Completed"
+msgstr "ပြီးဆုံး"
+
+#: templates/home_public.html:18
+msgid "Email verification for secure access"
+msgstr "လုံခြုံစိတ်ချရရန် အီးမေးလ်အတည်ပြုခြင်း"
+
+#: templates/home_requester.html:8
+msgid "Create requests quickly and manage their status from one place."
+msgstr "အလှူခံကို အမြန်တင်ပြီး အခြေအနေကို တစ်နေရာတည်းမှာ စီမံနိုင်သည်။"
+
+#: templates/home_requester.html:21
+msgid "My open requests"
+msgstr "ဖွင့်ထားသော ကိုယ့်အလှူခံများ"
+
+#: templates/home_requester.html:23
+msgid "You can have up to 3 open requests at a time."
+msgstr "တစ်ချိန်တည်းတွင် ဖွင့်ထားသော အလှူခံ ၃ ခုထိသာ ရှိနိုင်သည်။"
+
+#: templates/home_requester.html:34
+msgid "Post a new request with hospital details."
+msgstr "ဆေးရုံအသေးစိတ်များနှင့် အလှူခံအသစ် တင်နိုင်သည်။"
+
+#: templates/home_requester.html:39
+msgid "Track updates and respond to donors quickly."
+msgstr "အပ်ဒိတ်များကို ကြည့်ပြီး သွေးလှူရှင်များကို မြန်မြန်ပြန်ဖြေဆိုနိုင်သည်။"
+
+#: templates/home_requester.html:44
+msgid "Browse public requests across Myanmar."
+msgstr "မြန်မာနိုင်ငံအနှံ့ အလှူခံများကို ကြည့်နိုင်သည်။"
+
+#: templates/registration/password_reset_complete.html:6
+msgid "Password reset complete"
+msgstr "စကားဝှက်ပြန်သတ်မှတ်မှု ပြီးပါပြီ"
+
+#: templates/registration/password_reset_complete.html:7
+msgid "You can now log in with your new password."
+msgstr "စကားဝှက်အသစ်ဖြင့် ဝင်ရောက်နိုင်ပါပြီ။"
+
+#: templates/registration/password_reset_confirm.html:6
+msgid "Set a new password"
+msgstr "စကားဝှက်အသစ်သတ်မှတ်ရန်"
+
+#: templates/registration/password_reset_confirm.html:20
+msgid "Reset password"
+msgstr "စကားဝှက်ပြန်သတ်မှတ်ရန်"
+
+#: templates/registration/password_reset_confirm.html:23
+msgid "This password reset link is invalid or expired."
+msgstr "ဤစကားဝှက်ပြန်သတ်မှတ်လင့်ခ်မှာ မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။"
+
+#: templates/registration/password_reset_confirm.html:25
+msgid "Request a new reset link"
+msgstr "အသစ်ပြန်သတ်မှတ်လင့်ခ်တောင်းရန်"
+
+#: templates/registration/password_reset_done.html:7
+msgid "We sent a password reset link if the email exists."
+msgstr "အကောင့်ရှိပါက စကားဝှက်ပြန်သတ်မှတ်လင့်ခ် ပို့ပြီးပါပြီ။"
+
+#: templates/registration/password_reset_email.html:2
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"BloodConnect account."
+msgstr "BloodConnect အကောင့်၏ စကားဝှက်ပြန်သတ်မှတ်မှုတောင်းဆိုထားသောကြောင့် ဒီမေးလ်ကို ပို့ထားပါသည်။"
+
+#: templates/registration/password_reset_email.html:4
+msgid "Please go to the following page and choose a new password:"
+msgstr "အောက်ပါစာမျက်နှာသို့သွားပြီး စကားဝှက်အသစ် သတ်မှတ်ပါ။"
+
+#: templates/registration/password_reset_email.html:7
+msgid "If you didn't request this, you can ignore this email."
+msgstr "သင်မတောင်းဆိုခဲ့ပါက ဤမေးလ်ကို လျစ်လျူရှုနိုင်ပါသည်။"
+
+#: templates/registration/password_reset_form.html:6
+msgid "Forgot password"
+msgstr "စကားဝှက်မေ့သွားပါသလား"
+
+#: templates/registration/password_reset_form.html:7
+msgid "Enter your email to receive a password reset link."
+msgstr "စကားဝှက်ပြန်သတ်မှတ်ရန် လင့်ခ်ရရန် အီးမေးလ်ထည့်ပါ။"
+
+#: templates/registration/password_reset_form.html:15
+msgid "Send reset link"
+msgstr "ပြန်သတ်မှတ်လင့်ခ်ပို့ရန်"
+
+#: templates/requests_app/create_request.html:6
+msgid "Create blood request"
+msgstr "သွေးအလှူခံတင်ရန်"
+
+#: templates/requests_app/create_request.html:7
+msgid "Provide accurate details to match with donors."
+msgstr "သွေးလှူရှင်နှင့်ကိုက်ညီစေရန် အသေးစိတ်မှန်ကန်စွာဖြည့်ပါ။"
+
+#: templates/requests_app/create_request.html:19
+msgid ""
+"Hospitals come from admin setup. City is filled automatically from your "
+"selected hospital."
+msgstr ""
+"ဆေးရုံစာရင်းကို admin setup မှယူပါသည်။ သင်ရွေးထားသော ဆေးရုံအလိုက် မြို့ကို အလိုအလျောက် ဖြည့်ပေးပါမည်။"
+
+#: templates/requests_app/create_request.html:20
+msgid "Submit request"
+msgstr "အလှူခံတင်ရန်"
+
+#: templates/requests_app/my_requests.html:8
+#: templates/requests_app/open_requests.html:9
+msgid "Create new"
+msgstr "အသစ်ဖန်တီးရန်"
+
+#: templates/requests_app/my_requests.html:42
+msgid "You have no requests yet."
+msgstr "သင့်အလှူခံများမရှိသေးပါ။"
+
+#: templates/requests_app/open_requests.html:14
+msgid "Open requests are active blood needs that still require donors."
+msgstr "ဖွင့်ထားသော အလှူခံများသည် သွေးလှူရှင်လိုအပ်နေသည့် အလှူခံများဖြစ်သည်။"
+
+#: templates/requests_app/open_requests.html:30
+msgid "Pledges"
+msgstr "Pledge များ"
+
+#: templates/requests_app/open_requests.html:32
+msgid "Your blood group does not match this request."
+msgstr "ဒီတောင်းဆိုချက်နှင့် သင့်သွေးအုပ်စု မကိုက်ညီပါ။"
+
+#: templates/requests_app/open_requests.html:36
+msgid "Contact"
+msgstr "ဆက်သွယ်ရန်"
+
+#: templates/requests_app/open_requests.html:38
+msgid "Verify your email and NRC to see contact details."
+msgstr "ဆက်သွယ်ရေးအသေးစိတ်ကြည့်ရန် အီးမေးလ်နှင့် NRC ကို အတည်ပြုပါ။"
+
+#: templates/requests_app/open_requests.html:46
+msgid "Withdraw pledge"
+msgstr "Pledge ရုပ်သိမ်းမယ်"
+
+#: templates/requests_app/open_requests.html:53
+msgid "Pledge to help"
+msgstr "အကူအညီပေးရန် pledge လုပ်မယ်"
+
+#: templates/requests_app/open_requests.html:61
+msgid "Verify your email and NRC to pledge."
+msgstr "Pledge ပေးရန် အီးမေးလ်နှင့် NRC ကို အတည်ပြုပါ။"
+
+#~ msgid "Book Appointment"
+#~ msgstr "အချိန်ချိန်းရန်"
+
+#~ msgid "My Appointments"
+#~ msgstr "အချိန်ချိန်းများ"
+
+#~ msgid "New Request"
+#~ msgstr "အလှူခံအသစ်"
+
+#~ msgid "Staff Panel"
+#~ msgstr "အဒမင် ပန်နယ်"
+
+#~ msgid ""
+#~ "Join as a donor or requester. Verification is required for full access."
+#~ msgstr "သွေးလှူရှင် သို့မဟုတ် အလှူခံ အဖြစ် စာရင်းသွင်းပါ။ အပြည့်အဝအသုံးပြုရန် အတည်ပြုလိုအပ်သည်။"
+
+#~ msgid "Profile settings"
+#~ msgstr "ပရိုဖိုင်ဆက်တင်"
+
+#~ msgid "Update your personal details."
+#~ msgstr "သင့်ကိုယ်ရေးအချက်အလက်များကို ပြင်ဆင်ပါ။"
+
+#~ msgid "Update your personal and donation details."
+#~ msgstr "ကိုယ်ရေးနှင့် သွေးလှူအချက်အလက်များကို ပြင်ဆင်ပါ။"
+
+#~ msgid "Identity"
+#~ msgstr "ကိုယ်ရေးအချက်အလက်"
+
+#~ msgid "Verified account details."
+#~ msgstr "အတည်ပြုထားသော အကောင့်အချက်အလက်များ။"
+
+#~ msgid "Browse donors and requesters by role."
+#~ msgstr "အခန်းကဏ္ဍအလိုက် သွေးလှူရှင်/အလှူခံများကို ကြည့်ရှုနိုင်သည်။"
+
+#~ msgid "Verify your NRC to see contact details."
+#~ msgstr "ဆက်သွယ်ရေးအသေးစိတ်ကိုကြည့်ရန် NRC အတည်ပြုပါ။"
+
+#~ msgid "Pending verifications"
+#~ msgstr "စစ်ဆေးရန်ကျန်"
+
+#~ msgid "Verification queue"
+#~ msgstr "အတည်ပြု စောင့်ဆိုင်းစာရင်း"
+
+#~ msgid "Complete"
+#~ msgstr "ပြီးဆုံး"
+
+#~ msgid "Invalid email or password."
+#~ msgstr "အီးမေးလ် သို့မဟုတ် စကားဝှက် မမှန်ပါ။"
+
+#~ msgid "Account created successfully. Please log in."
+#~ msgstr "အကောင့်ဖန်တီးပြီးပါပြီ။ ဝင်ရောက်ပါ။"
+
+#~ msgid "Please verify your NRC before booking."
+#~ msgstr "အချိန်ချိန်းမတိုင်မီ NRC အတည်ပြုပါ။"
+
+#~ msgid "You already have an appointment on this date."
+#~ msgstr "ဤရက်စွဲတွင် အချိန်ချိန်းရှိပြီးသား ဖြစ်သည်။"
+
+#~ msgid "Please verify your NRC before creating a request."
+#~ msgstr "အလှူခံတင်ရန် NRC အတည်ပြုပါ။"
+
+#~ msgid "User verified successfully."
+#~ msgstr "အသုံးပြုသူ အတည်ပြုပြီးပါပြီ။"
+
+#~ msgid "User verification removed."
+#~ msgstr "အသုံးပြုသူ အတည်ပြုမှု ပယ်ဖျက်ပြီးပါပြီ။"
+
+#~ msgid "Quick booking"
+#~ msgstr "အမြန်ချိန်းရန်"
+
+#~ msgid "View full booking page"
+#~ msgstr "ချိန်းရန်စာမျက်နှာအပြည့်ကြည့်ရန်"
+
+#~ msgid "Choose date"
+#~ msgstr "ရက်စွဲရွေးရန်"
+
+#~ msgid "Pick a time"
+#~ msgstr "အချိန်ရွေးရန်"
+
+#~ msgid "Tip: Change the date to refresh available times."
+#~ msgstr "အကြံပြုချက် - ရက်စွဲပြောင်းပြီး ရနိုင်သည့်အချိန်များကို ပြန်ကြည့်နိုင်သည်။"
+
+#~ msgid "Complete your profile to book an appointment."
+#~ msgstr "အချိန်ချိန်းရန် ပရိုဖိုင်ကို ပြည့်စုံအောင် ဖြည့်ပါ။"
+
+#~ msgid "See available time slots and book in minutes."
+#~ msgstr "ရနိုင်သောအချိန်များကိုကြည့်ပြီး မိနစ်အနည်းငယ်အတွင်း ချိန်းနိုင်သည်။"
+
+#~ msgid "Track upcoming and past appointments."
+#~ msgstr "လာမည့်နှင့်ပြီးခဲ့သည့် အချိန်ချိန်းများကို ကြည့်နိုင်သည်။"
+
+#~ msgid "View appointments"
+#~ msgstr "အချိန်ချိန်းများကြည့်ရန်"
+
+#~ msgid "Available today"
+#~ msgstr "ဒီနေ့ ရနိုင်တဲ့အချိန်များ"
+
+#~ msgid "No slots available today."
+#~ msgstr "ဒီနေ့ အချိန်ချိန်းရနိုင်သည့်အချိန် မရှိပါ။"
+
+#~ msgid "Phone number must be 7-15 digits and may start with +."
+#~ msgstr "ဖုန်းနံပါတ်သည် ၇-၁၅ လုံး ဖြစ်ရမည် (လိုအပ်ပါက + ဖြင့်စနိုင်သည်)။"
+
+#~ msgid "Welcome, donor."
+#~ msgstr "သွေးလှူရှင် အဖြစ် ကြိုဆိုပါတယ်။"
+
+#~ msgid "Check weight and last donation date."
+#~ msgstr "ကိုယ်အလေးချိန်နှင့် နောက်ဆုံးလှူရက်ကို စစ်ဆေးပါ။"
+
+#~ msgid "No cooldown required."
+#~ msgstr "အနားယူကာလ မလိုပါ။"
+
+#~ msgid "Book when you are ready."
+#~ msgstr "အဆင်သင့်ဖြစ်တဲ့အခါ အချိန်ချိန်းနိုင်ပါတယ်။"
+
+#~ msgid "Your first donation will appear here."
+#~ msgstr "ပထမဆုံးလှူဒါန်းမှုကို ဒီနေရာမှာ ပြပါမယ်။"
+
+#~ msgid "You are eligible to donate."
+#~ msgstr "သင် သွေးလှူရန် အရည်အချင်း ပြည့်မီပါသည်။"
+
+#~ msgid "Update your weight or last donation date to become eligible."
+#~ msgstr "အရည်အချင်းပြည့်မီရန် ကိုယ်အလေးချိန် သို့မဟုတ် နောက်ဆုံးလှူရက်ကို ပြင်ဆင်ပါ။"
+
+#~ msgid "Next appointment"
+#~ msgstr "နောက်လာမည့် အချိန်ချိန်း"
+
+#~ msgid "Quick stats"
+#~ msgstr "အမြန်သတ်မှတ်ချက်များ"
+
+#~ msgid "Menu"
+#~ msgstr "မီနူး"
+
+#~ msgid "Work queues"
+#~ msgstr "လုပ်ငန်းစီစဉ်မှုများ"
+
+#~ msgid "Review new users and approve NRC verification."
+#~ msgstr "အသုံးပြုသူအသစ်များကို စစ်ဆေးပြီး NRC အတည်ပြုပါ။"
+
+#~ msgid "Approve, complete, or reject donor appointments."
+#~ msgstr "သွေးလှူရှင်အချိန်ချိန်းများကို အတည်ပြု၊ ပြီးဆုံး၊ သို့မဟုတ် ငြင်းပယ်နိုင်သည်။"
+
+#~ msgid "Moderate open requests and update statuses."
+#~ msgstr "ဖွင့်ထားသော အလှူခံများကို စစ်ဆေးပြီး အခြေအနေပြောင်းနိုင်သည်။"
+
+#~ msgid "Keep stock levels updated across blood groups."
+#~ msgstr "သွေးအုပ်စုတစ်ခုချင်းစီ၏ စတော့ကို နောက်ဆုံးထားပါ။"
+
+#~ msgid "Centralized operational dashboard for daily tasks."
+#~ msgstr "နေ့စဉ်လုပ်ငန်းများအတွက် အလယ်ပြု ဒါရှ်ဘုတ်။"
+
+#~ msgid "Django admin"
+#~ msgstr "Django အဒမင်"
+
+#~ msgid "Advanced data management and permissions."
+#~ msgstr "ဒေတာနှင့် ခွင့်ပြုချက်များကို အဆင့်မြင့်စီမံနိုင်သည်။"
+
+#~ msgid "Public requests"
+#~ msgstr "အများပြည်သူအလှူခံများ"
+
+#~ msgid "See how the public open requests appear to users."
+#~ msgstr "အသုံးပြုသူများအမြင်ဖြင့် အများပြည်သူအလှူခံများကို ကြည့်ပါ။"
+
+#~ msgid "View open requests"
+#~ msgstr "ဖွင့်ထားသော အလှူခံများကြည့်ရန်"
+
+#~ msgid "Dev link (only visible in DEBUG):"
+#~ msgstr "Dev link (DEBUG မှာသာ မြင်နိုင်သည်):"
+
+#~ msgid "Email is already verified."
+#~ msgstr "အီးမေးလ်ကို အတည်ပြုပြီးဖြစ်သည်။"
+
+#~ msgid "Email verified in DEBUG mode."
+#~ msgstr "DEBUG mode တွင် အီးမေးလ် အတည်ပြုပြီးပါပြီ။"

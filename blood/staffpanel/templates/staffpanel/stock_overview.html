@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Hospital blood stocks" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    <form method="get" class="search-toolbar stock-toolbar">
+        <select name="hospital">
+            <option value="">{% trans "All hospitals" %}</option>
+            {% for hospital in hospitals %}
+                <option value="{{ hospital.id }}"{% if selected_hospital_id == hospital.id|stringformat:"s" %} selected{% endif %}>
+                    {{ hospital.name }} ({{ hospital.city }})
+                </option>
+            {% endfor %}
+        </select>
+        <input
+            type="text"
+            name="q"
+            value="{{ stock_query }}"
+            placeholder="{% trans 'Search blood group (A+, O-, ...)' %}"
+        />
+        <button class="btn btn-outline" type="submit">{% trans "Apply" %}</button>
+        <a class="btn btn-outline" href="{% url 'stock_overview' %}{% if selected_hospital_id %}?hospital={{ selected_hospital_id }}{% endif %}">{% trans "Clear" %}</a>
+    </form>
+
+    <p class="muted">
+        {% if selected_hospital %}
+            {% blocktrans with hospital_name=selected_hospital.name city=selected_hospital.city %}
+                Showing stock for {{ hospital_name }} ({{ city }}).
+            {% endblocktrans %}
+        {% else %}
+            {% trans "Showing stock for all hospitals." %}
+        {% endif %}
+    </p>
+
+    {% if stock_query %}
+        <div class="panel-subsection">
+            <h3>
+                {% blocktrans with blood_group=stock_query %}
+                    Hospital availability for {{ blood_group }}
+                {% endblocktrans %}
+            </h3>
+            {% if stock_search_results %}
+                <div class="table stock-search-table">
+                    <div class="table-row table-head">
+                        <div>{% trans "Hospital" %}</div>
+                        <div>{% trans "City" %}</div>
+                        <div>{% trans "Blood group" %}</div>
+                        <div>{% trans "Units" %}</div>
+                    </div>
+                    {% for stock_row in stock_search_results %}
+                        <div class="table-row">
+                            <div>{{ stock_row.location.name }}</div>
+                            <div>{{ stock_row.location.city }}</div>
+                            <div>{{ stock_row.blood_group }}</div>
+                            <div>{{ stock_row.units }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">
+                    {% blocktrans with blood_group=stock_query %}
+                        No hospitals found for {{ blood_group }}.
+                    {% endblocktrans %}
+                </p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class="panel-subsection">
+        <h3>{% trans "Manage selected hospital stock" %}</h3>
+    {% if selected_hospital %}
+        {% if stocks %}
+            <div class="table stock-table-simple">
+                <div class="table-row table-head">
+                    <div>{% trans "Blood group" %}</div>
+                    <div>{% trans "Units" %}</div>
+                    <div>{% trans "Action" %}</div>
+                </div>
+                {% for stock in stocks %}
+                    <div class="table-row">
+                        <div>{{ stock.blood_group }}</div>
+                        <div>{{ stock.units }}</div>
+                        <div class="actions">
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="hospital_stock_id" value="{{ stock.id }}" />
+                                <input type="hidden" name="hospital" value="{{ selected_hospital_id }}" />
+                                <input type="hidden" name="q" value="{{ stock_query }}" />
+                                <input type="number" name="units" min="0" value="{{ stock.units }}" />
+                                <button class="btn btn-outline" type="submit">{% trans "Update" %}</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No stock data yet." %}</p>
+        {% endif %}
+    {% else %}
+        <p class="muted">{% trans "Select a hospital to edit stock units." %}</p>
+    {% endif %}
+    </div>
+
+    <div class="panel-subsection">
+        <h3>{% trans "Recent donor contributions by hospital" %}</h3>
+        {% if recent_donations %}
+            <div class="table stock-donation-table">
+                <div class="table-row table-head">
+                    <div>{% trans "Donor" %}</div>
+                    <div>{% trans "Hospital" %}</div>
+                    <div>{% trans "Blood group" %}</div>
+                    <div>{% trans "Units" %}</div>
+                    <div>{% trans "Date" %}</div>
+                </div>
+                {% for donation in recent_donations %}
+                    <div class="table-row">
+                        <div>{{ donation.donor.user.email }}</div>
+                        <div>
+                            {% if donation.appointment and donation.appointment.location %}
+                                {{ donation.appointment.location.name }} ({{ donation.appointment.location.city }})
+                            {% else %}
+                                {% trans "Unknown" %}
+                            {% endif %}
+                        </div>
+                        <div>{{ donation.blood_group }}</div>
+                        <div>{{ donation.units }}</div>
+                        <div>{{ donation.donated_at|date:"Y-m-d H:i" }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">{% trans "No donations yet." %}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

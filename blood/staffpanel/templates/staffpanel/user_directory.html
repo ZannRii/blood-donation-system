@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel user-directory">
+    <div class="panel-header">
+        <h2>{% trans "User directory" %}</h2>
+        <div class="header-actions">
+            <a class="btn btn-primary" href="{% url 'user_create' %}">{% trans "Add user" %}</a>
+            <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+        </div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <span class="label">{% trans "Total users" %}</span>
+            <strong>{{ users_total }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Donors" %}</span>
+            <strong>{{ donors_total }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Requesters" %}</span>
+            <strong>{{ requesters_total }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Admins" %}</span>
+            <strong>{{ admins_total }}</strong>
+        </div>
+    </div>
+
+    <div class="actions user-filters">
+        <a class="btn btn-outline{% if not active_role %} active{% endif %}" href="{% url 'user_directory' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}">{% trans "All" %}</a>
+        <a class="btn btn-outline{% if active_role == 'DONOR' %} active{% endif %}" href="{% url 'user_directory' %}?role=DONOR{% if search_query %}&q={{ search_query|urlencode }}{% endif %}">{% trans "Donors" %}</a>
+        <a class="btn btn-outline{% if active_role == 'REQUESTER' %} active{% endif %}" href="{% url 'user_directory' %}?role=REQUESTER{% if search_query %}&q={{ search_query|urlencode }}{% endif %}">{% trans "Requesters" %}</a>
+        <a class="btn btn-outline{% if active_role == 'ADMIN' %} active{% endif %}" href="{% url 'user_directory' %}?role=ADMIN{% if search_query %}&q={{ search_query|urlencode }}{% endif %}">{% trans "Admins" %}</a>
+    </div>
+
+    <form method="get" class="search-toolbar">
+        {% if active_role %}
+            <input type="hidden" name="role" value="{{ active_role }}">
+        {% endif %}
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="{% trans 'Search by email, display name, or NRC' %}"
+        />
+        <button class="btn btn-outline" type="submit">{% trans "Search" %}</button>
+        <a class="btn btn-outline" href="{% url 'user_directory' %}{% if active_role %}?role={{ active_role }}{% endif %}">{% trans "Clear" %}</a>
+    </form>
+
+        <div class="table">
+            <div class="table-row table-head">
+                <div>{% trans "Name" %}</div>
+                <div>{% trans "Email" %}</div>
+                <div>{% trans "Role" %}</div>
+                <div>{% trans "Status" %}</div>
+                <div>{% trans "Email verified" %}</div>
+                <div>{% trans "NRC verified" %}</div>
+                <div>{% trans "Joined" %}</div>
+                <div>{% trans "Actions" %}</div>
+            </div>
+            {% for user in users %}
+                <div class="table-row">
+                    <div><a class="link" href="{% url 'user_detail' user.id %}">{{ user.display_name }}</a></div>
+                    <div>{{ user.email }}</div>
+                    <div>{{ user.get_role_display }}</div>
+                    <div>
+                        {% if user.is_active %}
+                            <span class="status completed">{% trans "Active" %}</span>
+                        {% else %}
+                            <span class="status inactive">{% trans "Inactive" %}</span>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if user.is_email_verified %}
+                            <span class="status completed">{% trans "Yes" %}</span>
+                        {% else %}
+                            <span class="status pending">{% trans "No" %}</span>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if user.is_nrc_verified %}
+                            <span class="status completed">{% trans "Yes" %}</span>
+                        {% else %}
+                            <span class="status pending">{% trans "No" %}</span>
+                        {% endif %}
+                    </div>
+                    <div>{{ user.created_at|date:"Y-m-d" }}</div>
+                    <div class="actions">
+                        <a class="btn btn-outline" href="{% url 'user_edit' user.id %}">{% trans "Edit" %}</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="muted">{% trans "No users found." %}</p>
+            {% endfor %}
+        </div>
+</section>
+{% endblock %}

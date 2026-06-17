@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Request queue" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    {% if requests %}
+        <div class="card-grid">
+            {% for r in requests %}
+                <div class="card">
+                    <div class="card-badge">{{ r.blood_group }}</div>
+                    <h3>{{ r.patient_name }}</h3>
+                    <p class="muted">{{ r.hospital }} · {{ r.city }}</p>
+                    <p>{% trans "Units" %}: <strong>{{ r.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ r.needed_date }}</strong></p>
+                    {% if r.doctor_instruction_image %}
+                        <p><strong>{% trans "Doctor instruction form" %}:</strong></p>
+                        <a class="nrc-doc-link" href="{{ r.doctor_instruction_image.url }}" target="_blank" rel="noopener" title="{% trans 'Open doctor instruction form image' %}">
+                            <img class="nrc-doc-thumb" src="{{ r.doctor_instruction_image.url }}" alt="{% trans 'Doctor instruction form image' %}" loading="lazy" />
+                        </a>
+                    {% else %}
+                        <p class="muted">{% trans "Doctor instruction form image is missing." %}</p>
+                    {% endif %}
+                    {% if r.notes %}
+                        <p><strong>{% trans "Notes" %}:</strong></p>
+                        <p class="muted">{{ r.notes|linebreaksbr }}</p>
+                    {% endif %}
+                    <p>{% trans "Status" %}: <span class="status {{ r.status|lower }}">{{ r.get_status_display }}</span></p>
+                    {% if r.fulfillment_note %}
+                        <p class="message success request-fulfillment-note">{{ r.fulfillment_note }}</p>
+                    {% endif %}
+                    <div class="actions">
+                        {% if r.status == 'OPEN' %}
+                            <form method="post" class="request-fulfill-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="request_id" value="{{ r.id }}" />
+                                <select name="stock_id" required>
+                                    <option value="">{% trans "Select source hospital stock" %}</option>
+                                    {% for stock in r.stock_options %}
+                                        <option value="{{ stock.id }}">
+                                            {{ stock.location.name }} ({{ stock.location.city }}) - {{ stock.units }} {% trans "unit(s)" %}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button
+                                    class="btn btn-outline"
+                                    type="submit"
+                                    name="action"
+                                    value="FULFILLED"
+                                    {% if not r.stock_options %}disabled{% endif %}
+                                >
+                                    {% trans "Mark fulfilled" %}
+                                </button>
+                            </form>
+                        {% elif r.status == 'PENDING_REVIEW' %}
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="request_id" value="{{ r.id }}" />
+                                <button class="btn btn-primary" type="submit" name="action" value="OPEN" {% if not r.doctor_instruction_image %}disabled{% endif %}>{% trans "Verify and open" %}</button>
+                            </form>
+                        {% endif %}
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="request_id" value="{{ r.id }}" />
+                            {% if r.status == 'OPEN' or r.status == 'PENDING_REVIEW' %}
+                                <button class="btn btn-outline" type="submit" name="action" value="CANCELLED">{% trans "Cancel" %}</button>
+                            {% elif r.status == 'FULFILLED' or r.status == 'CANCELLED' %}
+                                <button class="btn btn-outline" type="submit" name="action" value="OPEN">{% trans "Reopen" %}</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                    {% if r.status == 'PENDING_REVIEW' and not r.doctor_instruction_image %}
+                        <p class="muted">{% trans "Cannot verify until doctor instruction form image is uploaded." %}</p>
+                    {% endif %}
+                    {% if r.status == 'OPEN' and not r.stock_options %}
+                        <p class="muted">{% trans "No hospital has available stock for this blood group yet." %}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No requests yet." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

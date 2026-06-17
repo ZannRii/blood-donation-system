@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <h2>{% trans "Dashboard" %}</h2>
+    <p class="muted">{% blocktrans %}Welcome {{ user.email }} · Role: {{ user.role }}{% endblocktrans %}</p>
+
+    <div class="card-grid">
+        {% if user.role == 'DONOR' %}
+            <div class="card">
+                <h3>{% trans "Update profile" %}</h3>
+                <p>{% trans "Keep your blood group, weight, and donation history up to date." %}</p>
+                <a class="link" href="{% url 'donor_profile' %}">{% trans "Edit profile" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Book appointment" %}</h3>
+                <p>{% trans "Schedule a donation appointment quickly." %}</p>
+                <a class="link" href="{% url 'book_appointment' %}">{% trans "Book now" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Open requests" %}</h3>
+                <p>{% trans "See blood requests that match your blood group." %}</p>
+                <a class="link" href="{% url 'open_requests' %}">{% trans "View requests" %}</a>
+            </div>
+        {% elif user.role == 'REQUESTER' %}
+            <div class="card">
+                <h3>{% trans "Create request" %}</h3>
+                <p>{% trans "Submit a new blood request with details." %}</p>
+                <a class="link" href="{% url 'create_request' %}">{% trans "Create now" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "My requests" %}</h3>
+                <p>{% trans "Track the status of your requests." %}</p>
+                <a class="link" href="{% url 'my_requests' %}">{% trans "View my requests" %}</a>
+            </div>
+        {% else %}
+            <div class="card">
+                <h3>{% trans "Admin tools" %}</h3>
+                <p>{% trans "Use Django admin to manage users, donors, and requests." %}</p>
+                <a class="link" href="/admin/">{% trans "Open admin" %}</a>
+            </div>
+            <div class="card">
+                <h3>{% trans "Staff panel" %}</h3>
+                <p>{% trans "Verify users, approve appointments, and manage stock." %}</p>
+                <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Open staff panel" %}</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

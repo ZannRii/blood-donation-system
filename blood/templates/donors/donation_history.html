@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Donation history" %}</h2>
+        <a class="link" href="{% url 'home' %}">{% trans "Back" %}</a>
+    </div>
+
+    <form method="get" class="form filter-bar donation-filter">
+        <div class="filter-grid">
+            <div class="form-group">
+                <label for="date_from">{% trans "From" %}</label>
+                <input type="date" id="date_from" name="date_from" value="{{ filters.date_from|date:'Y-m-d' }}">
+            </div>
+            <div class="form-group">
+                <label for="date_to">{% trans "To" %}</label>
+                <input type="date" id="date_to" name="date_to" value="{{ filters.date_to|date:'Y-m-d' }}">
+            </div>
+            <div class="form-group">
+                <label for="location">{% trans "Location" %}</label>
+                <select id="location" name="location">
+                    <option value="">{% trans "All" %}</option>
+                    {% for location in locations %}
+                        <option value="{{ location.id }}"{% if filters.location == location.id|stringformat:'s' %} selected{% endif %}>{{ location.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn btn-outline" type="submit">{% trans "Apply" %}</button>
+            <a class="btn btn-outline" href="{% url 'donation_history' %}">{% trans "Clear" %}</a>
+        </div>
+    </form>
+
+    <div class="summary-grid donation-history-summary">
+        <div class="summary-card">
+            <span class="label">{% trans "Total donations" %}</span>
+            <strong>{{ total_donations }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Total units" %}</span>
+            <strong>{{ total_units }}</strong>
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Last donation" %}</span>
+            {% if last_donation %}
+                <strong>{{ last_donation.donated_at|date:"M d, Y" }}</strong>
+            {% else %}
+                <strong>—</strong>
+            {% endif %}
+        </div>
+        <div class="summary-card">
+            <span class="label">{% trans "Next eligible" %}</span>
+            {% if next_eligible_date %}
+                <strong>{{ next_eligible_date|date:"M d, Y" }}</strong>
+            {% else %}
+                <strong>{% trans "Now" %}</strong>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if donations %}
+        <div class="table donation-history-table">
+            <div class="table-row table-head">
+                <div>{% trans "Donation date" %}</div>
+                <div>{% trans "Blood group" %}</div>
+                <div>{% trans "Units" %}</div>
+                <div>{% trans "Location" %}</div>
+                <div>{% trans "Appointment" %}</div>
+            </div>
+            {% for donation in donations %}
+                <div class="table-row">
+                    <div>{{ donation.donated_at|date:"Y-m-d" }}</div>
+                    <div>{{ donation.blood_group }}</div>
+                    <div>{{ donation.units }}</div>
+                    <div>
+                        {% if donation.appointment and donation.appointment.location %}
+                            {{ donation.appointment.location.name }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if donation.appointment %}
+                            {{ donation.appointment.appointment_date }} · {{ donation.appointment.appointment_time|time:"g:i A" }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No donation history yet." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

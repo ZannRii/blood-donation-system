@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Create your account" %}</h2>
+    <p class="muted">{% trans "Join as a donor or requester. Email verification and NRC verification are required for full access." %}</p>
+    <div id="dual-role-warning" class="message error critical-warning register-role-warning is-hidden">
+        <strong>{% trans "Warning:" %}</strong>
+        {% trans "Registering as Dual role puts your account under stricter monitoring. Any fake booking, fake request, or repeated no-show will trigger immediate account suspension and manual admin review." %}
+    </div>
+    <form method="post" class="form register-form no-confirm" data-skip-confirm="true">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="form-group password-toggle-row">
+            <label class="password-toggle-label" for="toggle-register-password">
+                <input id="toggle-register-password" type="checkbox" />
+                <span>{% trans "Show password" %}</span>
+            </label>
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "Register" %}</button>
+    </form>
+</section>
+<script>
+    (function () {
+        const toggle = document.getElementById('toggle-register-password');
+        if (!toggle) return;
+        const form = toggle.closest('form');
+        const passwordInputs = form.querySelectorAll('input[type="password"]');
+        toggle.addEventListener('change', function () {
+            const targetType = toggle.checked ? 'text' : 'password';
+            passwordInputs.forEach(function (input) {
+                input.type = targetType;
+            });
+        });
+
+        const roleSelect = form.querySelector('select[name="role"]');
+        const warningBox = document.getElementById('dual-role-warning');
+        if (!roleSelect || !warningBox) return;
+        const syncWarning = function () {
+            warningBox.classList.toggle('is-hidden', roleSelect.value !== 'BOTH');
+        };
+        roleSelect.addEventListener('change', syncWarning);
+        syncWarning();
+    })();
+</script>
+{% endblock %}

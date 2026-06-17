@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Notifications" %}</h2>
+        <div class="header-actions">
+            <form method="post" action="{% url 'notifications_read_all' %}" data-admin-notification-mark-all-form>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'notifications' %}">
+                <button class="btn btn-outline" type="submit">{% trans "Mark all as read" %}</button>
+            </form>
+            <a class="link" href="{% url notifications_back_url %}">{% trans "Back" %}</a>
+        </div>
+    </div>
+
+    <div class="table notification-table{% if not notifications %} is-hidden{% endif %}" data-admin-notification-page-table>
+        <div class="table-row table-head" data-admin-notification-page-head>
+            <div>{% trans "Title" %}</div>
+            <div>{% trans "Category" %}</div>
+            <div>{% trans "Message" %}</div>
+            <div>{% trans "Created" %}</div>
+            <div>{% trans "Action" %}</div>
+        </div>
+        {% for item in notifications %}
+            <div class="table-row js-admin-notification-row {% if not item.is_read %}notification-unread{% endif %}" data-admin-notification-page-row="{{ item.id }}"{% if not item.is_read %} data-read-url="{% url 'notification_read' item.id %}"{% endif %}>
+                <div><strong>{{ item.title }}</strong></div>
+                <div>{{ item.get_category_display }}</div>
+                <div class="muted">{{ item.message|default:"-" }}</div>
+                <div>{{ item.created_at|date:"Y-m-d H:i" }}</div>
+                <div class="actions">
+                    {% if item.link %}
+                        <a class="btn btn-outline js-admin-notification-open-link" href="{{ item.link }}">{% trans "Open" %}</a>
+                    {% endif %}
+                    <span class="notification-state-dot {% if item.is_read %}is-read{% else %}is-unread{% endif %}" title="{% if item.is_read %}{% trans 'Read' %}{% else %}{% trans 'Unread' %}{% endif %}"></span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="muted{% if notifications %} is-hidden{% endif %}" data-admin-notification-page-empty>{% trans "No notifications yet." %}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>{% trans "Admin home" %}</h1>
+        <p class="muted">{% trans "Monitor verification, appointments, requests, and blood stock in one place." %}</p>
+    </div>
+</section>
+
+<section class="admin-dashboard">
+    <div class="panel">
+        <div class="panel-header">
+            <h2>{% trans "User overview" %}</h2>
+            <a class="link" href="{% url 'user_directory' %}">{% trans "View users" %}</a>
+        </div>
+        <div class="summary-grid kpi-strip">
+            <div class="summary-card compact">
+                <span class="label">{% trans "Total users" %}</span>
+                <strong>{{ users_total }}</strong>
+            </div>
+            <div class="summary-card compact">
+                <span class="label">{% trans "Donors" %}</span>
+                <strong>{{ donors_total }}</strong>
+            </div>
+            <div class="summary-card compact">
+                <span class="label">{% trans "Requesters" %}</span>
+                <strong>{{ requesters_total }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>{% trans "Work queue" %}</h2>
+        </div>
+        <div class="summary-grid kpi-strip">
+            <div class="summary-card compact">
+                <span class="label">{% trans "Pending NRC verifications" %}</span>
+                <strong>{{ pending_verifications }}</strong>
+            </div>
+            <div class="summary-card compact">
+                <span class="label">{% trans "Pending appointments" %}</span>
+                <strong>{{ pending_appointments }}</strong>
+            </div>
+            <div class="summary-card compact">
+                <span class="label">{% trans "Open requests" %}</span>
+                <strong>{{ open_requests_count }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>{% trans "Quick actions" %}</h2>
+        </div>
+        <div class="action-grid quick-actions">
+            <a class="action-card compact" href="{% url 'verification_queue' %}">
+                <h3>{% trans "NRC verifications" %}</h3>
+                <span class="link">{% trans "Open queue" %}</span>
+            </a>
+            <a class="action-card compact" href="{% url 'appointment_queue' %}">
+                <h3>{% trans "Appointments" %}</h3>
+                <span class="link">{% trans "Open queue" %}</span>
+            </a>
+            <a class="action-card compact" href="{% url 'request_queue' %}">
+                <h3>{% trans "Requests" %}</h3>
+                <span class="link">{% trans "Open queue" %}</span>
+            </a>
+            <a class="action-card compact" href="{% url 'stock_overview' %}">
+                <h3>{% trans "Blood stock" %}</h3>
+                <span class="link">{% trans "Manage stock" %}</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

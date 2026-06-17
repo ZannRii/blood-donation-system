@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <h2>{% trans "Requester dashboard" %}</h2>
+    <p class="muted">{% blocktrans %}Welcome {{ user.email }} · Requester{% endblocktrans %}</p>
+
+    {% if needs_email_verification %}
+        <div class="message error">{% trans "Please verify your email to continue." %} <a class="link" href="{% url 'resend_verification' %}">{% trans "Resend" %}</a></div>
+    {% endif %}
+    {% if needs_nrc_verification %}
+        <div class="message error">{% trans "Your NRC verification is pending." %}</div>
+    {% endif %}
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>{% trans "Create request" %}</h3>
+            <p>{% trans "Submit a new blood request with details." %}</p>
+            <a class="link" href="{% url 'create_request' %}">{% trans "Create now" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "My requests" %}</h3>
+            <p>{% trans "Track the status of your requests." %}</p>
+            <a class="link" href="{% url 'my_requests' %}">{% trans "View my requests" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Open requests" %}</h3>
+            <p>{% trans "See public requests across Myanmar." %}</p>
+            <a class="link" href="{% url 'open_requests' %}">{% trans "Browse" %}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

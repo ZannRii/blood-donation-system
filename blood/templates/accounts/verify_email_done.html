@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Email verified" %}</h2>
+    <p class="muted">{% trans "Your email is verified. You can now continue using BloodConnect." %}</p>
+    <a class="btn btn-primary" href="{% url 'dashboard' %}">{% trans "Go to dashboard" %}</a>
+</section>
+{% endblock %}

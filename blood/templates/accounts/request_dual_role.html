@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <div class="panel-header">
+        <h2>{% trans "Request dual role access" %}</h2>
+        <a class="link" href="{% url 'home' %}">{% trans "Back" %}</a>
+    </div>
+    <p class="muted">
+        {% trans "If you want to use both donor and requester functions in one account, admin approval is required." %}
+    </p>
+    <div class="message error critical-warning">
+        <strong>{% trans "Strict policy:" %}</strong>
+        {% trans "Dual role accounts are monitored closely. Fake requests, fake bookings, or repeated no-show behavior will trigger immediate suspension." %}
+    </div>
+
+    {% if pending_request %}
+        <div class="message">
+            {% trans "You already have a pending dual role request." %}
+            <strong>{{ pending_request.created_at|date:"Y-m-d H:i" }}</strong>
+        </div>
+    {% else %}
+        <form method="post" class="form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="muted">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">{% trans "Send request to admin" %}</button>
+        </form>
+    {% endif %}
+
+    {% if recent_requests %}
+        <div class="panel-subsection">
+            <h3>{% trans "Recent role requests" %}</h3>
+            <div class="table">
+                <div class="table-row table-head">
+                    <div>{% trans "Requested role" %}</div>
+                    <div>{% trans "Status" %}</div>
+                    <div>{% trans "Admin note" %}</div>
+                    <div>{% trans "Created" %}</div>
+                </div>
+                {% for item in recent_requests %}
+                    <div class="table-row">
+                        <div>{{ item.get_requested_role_display }}</div>
+                        <div class="status {{ item.status|lower }}">{{ item.get_status_display }}</div>
+                        <div>{{ item.admin_note|default:"-" }}</div>
+                        <div>{{ item.created_at|date:"Y-m-d H:i" }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

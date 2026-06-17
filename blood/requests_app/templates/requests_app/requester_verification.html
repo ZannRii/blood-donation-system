@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <div class="panel-header">
+        <h2>{% trans "Requester verification" %}</h2>
+        <a class="link" href="{% url 'home' %}">{% trans "Back" %}</a>
+    </div>
+
+    <p class="muted">
+        {% trans "Upload medical proof and emergency details. Admin approval is required before creating blood requests." %}
+    </p>
+    <p class="muted">{% trans "On mobile, you can choose from gallery or take a new photo with the camera." %}</p>
+
+    {% if verification.status == 'VERIFIED' %}
+        <div class="message success">
+            {% trans "Requester verification is approved." %}
+        </div>
+    {% elif verification.status == 'REJECTED' %}
+        <div class="message error">
+            {% trans "Requester verification was rejected." %}
+            {% if verification.rejection_reason %}{{ verification.rejection_reason }}{% endif %}
+            {% trans "Please re-upload the medical proof image and submit again." %}
+        </div>
+    {% elif verification.submitted_at %}
+        <div class="message">
+            {% trans "Requester verification is pending admin review." %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-error">{{ form.non_field_errors|striptags }}</div>
+        {% endif %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.name == 'proof_front_image' %}
+                    {{ field }}
+                    <div class="kyc-picker">
+                        <details class="kyc-picker-menu">
+                            <summary class="btn btn-outline btn-small">{% trans "Select image" %}</summary>
+                            <div class="kyc-picker-options">
+                                <button
+                                    class="btn btn-outline btn-small js-kyc-choose-file"
+                                    type="button"
+                                    data-target-input="{{ field.id_for_label }}"
+                                >
+                                    {% trans "Select photo" %}
+                                </button>
+                                <button
+                                    class="btn btn-outline btn-small js-kyc-start-camera"
+                                    type="button"
+                                    data-target-input="{{ field.id_for_label }}"
+                                >
+                                    {% trans "Take photo" %}
+                                </button>
+                            </div>
+                        </details>
+                        <span class="kyc-file-name muted" data-target-input="{{ field.id_for_label }}">{% trans "No file chosen" %}</span>
+                    </div>
+                {% else %}
+                    {{ field }}
+                {% endif %}
+                {% if field.help_text %}
+                    <div class="muted">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div id="kyc-camera-panel" class="kyc-camera-panel is-hidden">
+            <video id="kyc-camera-video" class="kyc-camera-video" autoplay playsinline muted></video>
+            <canvas id="kyc-camera-canvas" class="kyc-camera-canvas is-hidden"></canvas>
+            <div class="kyc-camera-actions">
+                <button id="kyc-capture-btn" class="btn btn-primary btn-small" type="button">{% trans "Capture" %}</button>
+                <button id="kyc-retake-btn" class="btn btn-outline btn-small is-hidden" type="button">{% trans "Retake" %}</button>
+                <button id="kyc-use-photo-btn" class="btn btn-outline btn-small is-hidden" type="button">{% trans "Use photo" %}</button>
+                <button id="kyc-close-camera-btn" class="btn btn-outline btn-small" type="button">{% trans "Close camera" %}</button>
+            </div>
+            <p id="kyc-camera-status" class="muted">{% trans "Camera will open here. Then click Capture." %}</p>
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "Submit verification" %}</button>
+    </form>
+</section>
+<script>
+    (function () {
+        const startButtons = document.querySelectorAll('.js-kyc-start-camera');
+        const chooseButtons = document.querySelectorAll('.js-kyc-choose-file');
+        const nativeInputs = document.querySelectorAll('.kyc-file-native');
+        if (!startButtons.length && !chooseButtons.length && !nativeInputs.length) return;
+
+        const panel = document.getElementById('kyc-camera-panel');
+        const video = document.getElementById('kyc-camera-video');
+        const canvas = document.getElementById('kyc-camera-canvas');
+        const captureBtn = document.getElementById('kyc-capture-btn');
+        const retakeBtn = document.getElementById('kyc-retake-btn');
+        const usePhotoBtn = document.getElementById('kyc-use-photo-btn');
+        const closeBtn = document.getElementById('kyc-close-camera-btn');
+        const status = document.getElementById('kyc-camera-status');
+
+        const strings = {
+            loading: "{% trans 'Opening camera...' %}",
+            ready: "{% trans 'Camera ready. Click Capture.' %}",
+            captured: "{% trans 'Photo captured. Use photo or retake.' %}",
+            unsupported: "{% trans 'Camera access is not supported on this browser/device.' %}",
+            failed: "{% trans 'Could not open camera. Allow camera permission and try again.' %}",
+            noFile: "{% trans 'No file chosen' %}"
+        };
+
+        let stream = null;
+        let activeInput = null;
+        let capturedBlob = null;
+
+        function setStatus(text) {
+            if (status) status.textContent = text;
+        }
+
+        function stopStream() {
+            if (stream) {
+                stream.getTracks().forEach((track) => track.stop());
+            }
+            stream = null;
+            video.srcObject = null;
+        }
+
+        function resetCaptureUi() {
+            capturedBlob = null;
+            canvas.classList.add('is-hidden');
+            video.classList.remove('is-hidden');
+            captureBtn.classList.remove('is-hidden');
+            retakeBtn.classList.add('is-hidden');
+            usePhotoBtn.classList.add('is-hidden');
+        }
+
+        async function openCameraForInput(inputId) {
+            activeInput = document.getElementById(inputId);
+            if (!activeInput) return;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                setStatus(strings.unsupported);
+                panel.classList.remove('is-hidden');
+                return;
+            }
+
+            setStatus(strings.loading);
+            panel.classList.remove('is-hidden');
+            resetCaptureUi();
+            stopStream();
+
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                    },
+                    audio: false,
+                });
+                video.srcObject = stream;
+                setStatus(strings.ready);
+            } catch (error) {
+                setStatus(strings.failed);
+            }
+        }
+
+        function setFileName(inputId, fileName) {
+            document.querySelectorAll('.kyc-file-name').forEach((el) => {
+                if (el.dataset.targetInput === inputId) {
+                    el.textContent = fileName || strings.noFile;
+                }
+            });
+        }
+
+        function closePickerMenu(el) {
+            const menu = el.closest('details');
+            if (menu) menu.removeAttribute('open');
+        }
+
+        nativeInputs.forEach((input) => {
+            input.addEventListener('change', function () {
+                const selectedName = input.files && input.files.length ? input.files[0].name : strings.noFile;
+                setFileName(input.id, selectedName);
+            });
+        });
+
+        chooseButtons.forEach((button) => {
+            button.addEventListener('click', function () {
+                const input = document.getElementById(button.dataset.targetInput);
+                if (!input) return;
+                input.click();
+                closePickerMenu(button);
+            });
+        });
+
+        startButtons.forEach((button) => {
+            button.addEventListener('click', function () {
+                const inputId = button.dataset.targetInput;
+                openCameraForInput(inputId);
+                closePickerMenu(button);
+            });
+        });
+
+        captureBtn.addEventListener('click', function () {
+            if (!video.videoWidth || !video.videoHeight) return;
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.classList.remove('is-hidden');
+            video.classList.add('is-hidden');
+            captureBtn.classList.add('is-hidden');
+            retakeBtn.classList.remove('is-hidden');
+            usePhotoBtn.classList.remove('is-hidden');
+            canvas.toBlob(function (blob) {
+                capturedBlob = blob;
+                setStatus(strings.captured);
+            }, 'image/jpeg', 0.92);
+        });
+
+        retakeBtn.addEventListener('click', function () {
+            resetCaptureUi();
+            setStatus(strings.ready);
+        });
+
+        usePhotoBtn.addEventListener('click', function () {
+            if (!activeInput || !capturedBlob) return;
+            const fileName = activeInput.id.indexOf('front') >= 0 ? 'proof-front.jpg' : 'proof.jpg';
+            const file = new File([capturedBlob], fileName, { type: 'image/jpeg' });
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            activeInput.files = dt.files;
+            activeInput.dispatchEvent(new Event('change', { bubbles: true }));
+            setFileName(activeInput.id, file.name);
+            panel.classList.add('is-hidden');
+            resetCaptureUi();
+            stopStream();
+        });
+
+        closeBtn.addEventListener('click', function () {
+            panel.classList.add('is-hidden');
+            resetCaptureUi();
+            stopStream();
+        });
+
+        window.addEventListener('beforeunload', stopStream);
+    })();
+</script>
+{% endblock %}

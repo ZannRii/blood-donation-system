@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Open requests" %}</h2>
+        {% if user.is_requester %}
+            <a class="link" href="{% url 'create_request' %}">{% trans "Create new" %}</a>
+        {% elif user.is_staff %}
+            <a class="link" href="{% url 'request_queue' %}">{% trans "Request queue" %}</a>
+        {% endif %}
+    </div>
+    <p class="muted">{% trans "Open requests are admin-verified blood needs from hospitals." %}</p>
+    {% if user.is_donor %}
+        <p class="message">
+            {% trans "Direct donor-to-requester pledges are disabled. Please donate using approved hospital appointments." %}
+        </p>
+    {% endif %}
+
+    {% if requests %}
+        <div class="card-grid">
+            {% for request in requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                    {% if request.notes %}
+                        <p><strong>{% trans "Notes" %}:</strong></p>
+                        <p class="muted">{{ request.notes|linebreaksbr }}</p>
+                    {% endif %}
+                    {% if user.is_staff or request.requester_id == user.id %}
+                        <p>{% trans "Contact" %}: <strong>{{ request.contact_phone }}</strong></p>
+                    {% else %}
+                        <p class="muted">{% trans "Contact details are handled by admin/hospital coordination." %}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No open requests right now." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

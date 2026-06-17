@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>{% trans "Save time. Save lives." %}</h1>
+        <p>{% trans "BloodConnect connects verified donors and requesters across Myanmar with real-time eligibility checks and appointment tracking." %}</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'register' %}">{% trans "Create an account" %}</a>
+            <a class="btn btn-outline" href="{% url 'login' %}">{% trans "Sign in" %}</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>{% trans "Trust & safety" %}</h3>
+        <ul class="feature-list">
+            <li>{% trans "NRC verification to reduce scams" %}</li>
+            <li>{% trans "Email verification for secure access" %}</li>
+            <li>{% trans "Donor eligibility checks (weight, last donation)" %}</li>
+            <li>{% trans "Transparent blood stock tracking" %}</li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Open blood requests" %}</h2>
+        <a class="link" href="{% url 'open_requests' %}">{% trans "View all" %}</a>
+    </div>
+
+    {% if open_requests %}
+        <div class="card-grid">
+            {% for request in open_requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units needed" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No open requests right now." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

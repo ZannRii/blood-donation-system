@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>{% trans "Save time. Save lives." %}</h1>
+        <p>{% trans "BloodConnect connects verified donors and requesters across Myanmar with real-time eligibility checks and appointment tracking." %}</p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'dashboard' %}">{% trans "Go to dashboard" %}</a>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'register' %}">{% trans "Create an account" %}</a>
+                <a class="btn btn-outline" href="{% url 'login' %}">{% trans "Sign in" %}</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>{% trans "Trust & safety" %}</h3>
+        <ul class="feature-list">
+            <li>{% trans "NRC verification to reduce scams" %}</li>
+            <li>{% trans "Donor eligibility checks (weight, last donation)" %}</li>
+            <li>{% trans "Admin review for appointments and requests" %}</li>
+            <li>{% trans "Transparent blood stock tracking" %}</li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "For donors" %}</h2>
+    </div>
+    <div class="card-grid">
+        <div class="card">
+            <h3>{% trans "Update your profile" %}</h3>
+            <p>{% trans "Add your blood group, weight, and last donation date for accurate eligibility." %}</p>
+            <a class="link" href="{% url 'donor_profile' %}">{% trans "Edit profile" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Book an appointment" %}</h3>
+            <p>{% trans "Schedule a donation date and wait for admin approval." %}</p>
+            <a class="link" href="{% url 'book_appointment' %}">{% trans "Book now" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Open requests" %}</h3>
+            <p>{% trans "See active requests filtered by your blood group." %}</p>
+            <a class="link" href="{% url 'open_requests' %}">{% trans "View requests" %}</a>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "For requesters" %}</h2>
+    </div>
+    <div class="card-grid">
+        <div class="card">
+            <h3>{% trans "Create a request" %}</h3>
+            <p>{% trans "Post urgent needs with hospital details for faster matching." %}</p>
+            <a class="link" href="{% url 'create_request' %}">{% trans "Create request" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Track your requests" %}</h3>
+            <p>{% trans "Monitor status and keep your contact information up to date." %}</p>
+            <a class="link" href="{% url 'my_requests' %}">{% trans "View my requests" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Verified community" %}</h3>
+            <p>{% trans "Only verified NRC users can interact to reduce scams." %}</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Open blood requests" %}</h2>
+        <a class="link" href="{% url 'open_requests' %}">{% trans "View all" %}</a>
+    </div>
+
+    {% if open_requests %}
+        <div class="card-grid">
+            {% for request in open_requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units needed" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No open requests right now." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

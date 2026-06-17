@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <h2>{% trans "Admin dashboard" %}</h2>
+    <p class="muted">{% blocktrans %}Welcome {{ user.email }} · Admin{% endblocktrans %}</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>{% trans "Staff panel" %}</h3>
+            <p>{% trans "Verify NRC, approve appointments, and manage stock." %}</p>
+            <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Open staff panel" %}</a>
+        </div>
+        <div class="card">
+            <h3>{% trans "Admin tools" %}</h3>
+            <p>{% trans "Use Django admin for full data management." %}</p>
+            <a class="link" href="/admin/">{% trans "Open admin" %}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

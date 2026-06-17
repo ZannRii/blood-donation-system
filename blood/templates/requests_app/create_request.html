@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Create blood request" %}</h2>
+    <p class="muted">{% trans "Provide accurate, medical-grade details. Requests go live only after admin verification." %}</p>
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.name == 'doctor_instruction_image' %}
+                    {{ field }}
+                    <div class="kyc-picker">
+                        <details class="kyc-picker-menu">
+                            <summary class="btn btn-outline btn-small">{% trans "Select image" %}</summary>
+                            <div class="kyc-picker-options">
+                                <button
+                                    class="btn btn-outline btn-small js-request-choose-file"
+                                    type="button"
+                                    data-target-input="{{ field.id_for_label }}"
+                                >
+                                    {% trans "Choose file" %}
+                                </button>
+                                <button
+                                    class="btn btn-outline btn-small js-request-take-photo"
+                                    type="button"
+                                    data-target-input="{{ field.id_for_label }}"
+                                >
+                                    {% trans "Take photo" %}
+                                </button>
+                            </div>
+                        </details>
+                        <span class="kyc-file-name muted" data-target-input="{{ field.id_for_label }}">{% trans "No file chosen" %}</span>
+                    </div>
+                {% else %}
+                    {{ field }}
+                {% endif %}
+                {% if field.help_text %}
+                    <p class="muted">{{ field.help_text }}</p>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <p class="muted">{% trans "Hospitals come from admin setup. City is filled automatically from your selected hospital." %}</p>
+        <button class="btn btn-primary" type="submit">{% trans "Submit request" %}</button>
+    </form>
+</section>
+<script>
+    (function () {
+        const chooseButtons = document.querySelectorAll('.js-request-choose-file');
+        const takePhotoButtons = document.querySelectorAll('.js-request-take-photo');
+        const fileInputs = document.querySelectorAll('.request-file-native');
+        if (!chooseButtons.length && !takePhotoButtons.length && !fileInputs.length) return;
+
+        const noFileText = "{% trans 'No file chosen' %}";
+
+        function setFileName(inputId, fileName) {
+            document.querySelectorAll('.kyc-file-name').forEach((el) => {
+                if (el.dataset.targetInput === inputId) {
+                    el.textContent = fileName || noFileText;
+                }
+            });
+        }
+
+        function closePickerMenu(el) {
+            const menu = el.closest('details');
+            if (menu) menu.removeAttribute('open');
+        }
+
+        fileInputs.forEach((input) => {
+            input.addEventListener('change', function () {
+                const selectedName = input.files && input.files.length ? input.files[0].name : noFileText;
+                setFileName(input.id, selectedName);
+            });
+        });
+
+        chooseButtons.forEach((button) => {
+            button.addEventListener('click', function () {
+                const input = document.getElementById(button.dataset.targetInput);
+                if (!input) return;
+                input.removeAttribute('capture');
+                input.click();
+                closePickerMenu(button);
+            });
+        });
+
+        takePhotoButtons.forEach((button) => {
+            button.addEventListener('click', function () {
+                const input = document.getElementById(button.dataset.targetInput);
+                if (!input) return;
+                input.setAttribute('capture', 'environment');
+                input.click();
+                closePickerMenu(button);
+            });
+        });
+    })();
+</script>
+{% endblock %}

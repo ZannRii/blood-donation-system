@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <div class="panel-header">
+        <h2>
+            {% if is_edit %}
+                {% trans "Edit user" %}
+            {% else %}
+                {% trans "Add user" %}
+            {% endif %}
+        </h2>
+        <a class="link" href="{% url 'user_directory' %}">{% trans "Back" %}</a>
+    </div>
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        {% if user_form.non_field_errors %}
+            <div class="form-error">{{ user_form.non_field_errors|striptags }}</div>
+        {% endif %}
+        <div class="panel-subsection">
+            <h3>{% trans "Account details" %}</h3>
+            {% for field in user_form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="muted">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="panel-subsection">
+            <h3>{% trans "Donor profile (optional)" %}</h3>
+            <p class="muted">{% trans "Fill this section only for donors." %}</p>
+            {% if donor_form.non_field_errors %}
+                <div class="form-error">{{ donor_form.non_field_errors|striptags }}</div>
+            {% endif %}
+            {% for field in donor_form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="muted">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            {% if is_edit %}
+                {% trans "Save changes" %}
+            {% else %}
+                {% trans "Create user" %}
+            {% endif %}
+        </button>
+    </form>
+</section>
+{% endblock %}

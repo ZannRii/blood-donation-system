@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>{% blocktrans with user_name=user.display_name %}Welcome, {{ user_name }}.{% endblocktrans %}</h1>
+        <p class="muted">{% trans "Create requests quickly and manage their status from one place." %}</p>
+    </div>
+</section>
+
+{% if needs_email_verification %}
+    <div class="message error">{% trans "Please verify your email to continue." %} <a class="link" href="{% url 'resend_verification' %}">{% trans "Resend" %}</a></div>
+{% endif %}
+{% if needs_nrc_submission %}
+    <div class="message error">
+        {% trans "Please upload clear NRC front and back images before admin review." %}
+        <a class="link" href="{% url 'nrc_verification' %}">{% trans "Upload now" %}</a>
+    </div>
+{% elif nrc_rejected %}
+    <div class="message error">
+        {% trans "Your NRC verification was rejected." %}
+        {% if nrc_rejection_reason %}
+            {{ nrc_rejection_reason }}
+        {% endif %}
+        <a class="link" href="{% url 'nrc_verification' %}">{% trans "Re-upload now" %}</a>
+    </div>
+{% elif needs_nrc_verification %}
+    <div class="message error">{% trans "Your NRC verification is pending." %}</div>
+{% endif %}
+{% if needs_requester_verification_submission %}
+    <div class="message error">
+        {% trans "Please complete requester verification before posting blood requests." %}
+        <a class="link" href="{% url 'requester_verification' %}">{% trans "Submit now" %}</a>
+    </div>
+{% elif requester_verification_rejected %}
+    <div class="message error">
+        {% trans "Requester verification was rejected." %}
+        {% if requester_rejection_reason %}
+            {{ requester_rejection_reason }}
+        {% endif %}
+        <a class="link" href="{% url 'requester_verification' %}">{% trans "Re-submit now" %}</a>
+    </div>
+{% elif requester_verification_pending %}
+    <div class="message error">{% trans "Requester verification is pending admin review." %}</div>
+{% endif %}
+
+<section class="summary-grid">
+    <div class="summary-card">
+        <span class="label">{% trans "My active requests" %}</span>
+        <strong>{{ my_active_requests }}</strong>
+        <p class="muted">{% trans "You can have up to 3 active requests (pending + open)." %}</p>
+    </div>
+    <div class="summary-card">
+        <span class="label">{% trans "Open requests" %}</span>
+        <strong>{{ open_requests|length }}</strong>
+    </div>
+</section>
+
+<section class="action-grid">
+    <a class="action-card" href="{% url 'create_request' %}">
+        <h3>{% trans "Create request" %}</h3>
+        <p>{% trans "Post a medical request after verification." %}</p>
+        <span class="link">{% trans "Create now" %}</span>
+    </a>
+    <a class="action-card" href="{% url 'requester_verification' %}">
+        <h3>{% trans "Requester verification" %}</h3>
+        <p>{% trans "Submit hospital and proof details for anti-scam review." %}</p>
+        <span class="link">{% trans "Open verification" %}</span>
+    </a>
+    <a class="action-card" href="{% url 'my_requests' %}">
+        <h3>{% trans "My requests" %}</h3>
+        <p>{% trans "Track pending, open, fulfilled, and cancelled updates." %}</p>
+        <span class="link">{% trans "View my requests" %}</span>
+    </a>
+    <a class="action-card" href="{% url 'open_requests' %}">
+        <h3>{% trans "Open requests" %}</h3>
+        <p>{% trans "Browse public requests across Myanmar." %}</p>
+        <span class="link">{% trans "Browse" %}</span>
+    </a>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Open blood requests" %}</h2>
+        <a class="link" href="{% url 'open_requests' %}">{% trans "View all" %}</a>
+    </div>
+
+    {% if open_requests %}
+        <div class="card-grid">
+            {% for request in open_requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units needed" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No open requests right now." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

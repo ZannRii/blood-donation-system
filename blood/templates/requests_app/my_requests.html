@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "My requests" %}</h2>
+        <a class="link" href="{% url 'create_request' %}">{% trans "Create new" %}</a>
+    </div>
+
+    {% if requests %}
+        <div class="card-grid">
+            {% for request in requests %}
+                <div class="card">
+                    <div class="card-badge">{{ request.blood_group }}</div>
+                    <h3>{{ request.patient_name }}</h3>
+                    <p class="muted">{{ request.hospital }} · {{ request.city }}</p>
+                    <p>{% trans "Units" %}: <strong>{{ request.units }}</strong></p>
+                    <p>{% trans "Needed by" %}: <strong>{{ request.needed_date }}</strong></p>
+                    {% if request.doctor_instruction_image %}
+                        <p><strong>{% trans "Doctor instruction form" %}:</strong></p>
+                        <a class="nrc-doc-link" href="{{ request.doctor_instruction_image.url }}" target="_blank" rel="noopener" title="{% trans 'Open doctor instruction form image' %}">
+                            <img class="nrc-doc-thumb" src="{{ request.doctor_instruction_image.url }}" alt="{% trans 'Doctor instruction form image' %}" loading="lazy" />
+                        </a>
+                    {% endif %}
+                    {% if request.notes %}
+                        <p><strong>{% trans "Notes" %}:</strong></p>
+                        <p class="muted">{{ request.notes|linebreaksbr }}</p>
+                    {% endif %}
+                    <p>{% trans "Status" %}: <span class="status {{ request.status|lower }}">{{ request.get_status_display }}</span></p>
+                    {% if request.status == 'PENDING_REVIEW' %}
+                        <p class="muted">{% trans "This request is waiting for admin verification before it appears in open requests." %}</p>
+                    {% endif %}
+                    {% if request.status == 'FULFILLED' and request.fulfillment_note %}
+                        <p class="message success request-fulfillment-note">{{ request.fulfillment_note }}</p>
+                        {% if request.fulfilled_at %}
+                            <p class="muted">{% trans "Updated at" %}: {{ request.fulfilled_at|date:"Y-m-d H:i" }}</p>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if request.status == 'OPEN' or request.status == 'PENDING_REVIEW' %}
+                        <div class="actions">
+                            <form method="post" action="{% url 'update_request_status' request.id 'CANCELLED' %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline" type="submit">{% trans "Cancel" %}</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "You have no requests yet." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

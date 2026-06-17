@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "NRC verification queue" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    {% if users %}
+        <div class="table verification-table">
+            <div class="table-row table-head">
+                <div>{% trans "Email" %}</div>
+                <div>{% trans "Role" %}</div>
+                <div>{% trans "NRC" %}</div>
+                <div>{% trans "Front image" %}</div>
+                <div>{% trans "Back image" %}</div>
+                <div>{% trans "Action" %}</div>
+            </div>
+            {% for u in users %}
+                <div class="table-row">
+                    <div>{{ u.email }}</div>
+                    <div>{{ u.get_role_display }}</div>
+                    <div>{{ u.nrc_number }}</div>
+                    <div>
+                        <a class="nrc-doc-link" href="{{ u.nrc_front_image.url }}" target="_blank" rel="noopener" title="{% trans 'Open front image' %}">
+                            <img class="nrc-doc-thumb" src="{{ u.nrc_front_image.url }}" alt="{% trans 'NRC front image' %}" loading="lazy" />
+                        </a>
+                    </div>
+                    <div>
+                        <a class="nrc-doc-link" href="{{ u.nrc_back_image.url }}" target="_blank" rel="noopener" title="{% trans 'Open back image' %}">
+                            <img class="nrc-doc-thumb" src="{{ u.nrc_back_image.url }}" alt="{% trans 'NRC back image' %}" loading="lazy" />
+                        </a>
+                    </div>
+                    <div class="actions verification-actions">
+                        <form method="post" class="verify-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="user_id" value="{{ u.id }}" />
+                            <button class="btn btn-primary" type="submit" name="action" value="verify">{% trans "Verify" %}</button>
+                        </form>
+                        <form method="post" class="cancel-form" data-confirm="{% trans 'Cancel this NRC verification request?' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="user_id" value="{{ u.id }}" />
+                            <select class="reject-reason-select" name="reject_reason_code" required>
+                                {% for code, label in reject_reasons.items %}
+                                    <option value="{{ code }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-outline" type="submit" name="action" value="cancel">{% trans "Cancel" %}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No pending verifications." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

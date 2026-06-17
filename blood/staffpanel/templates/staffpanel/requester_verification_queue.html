@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>{% trans "Requester verification queue" %}</h2>
+        <a class="link" href="{% url 'staff_dashboard' %}">{% trans "Back" %}</a>
+    </div>
+
+    {% if verifications %}
+        <div class="table verification-table requester-verification-table">
+            <div class="table-row table-head">
+                <div>{% trans "Email" %}</div>
+                <div>{% trans "Hospital" %}</div>
+                <div>{% trans "Relationship" %}</div>
+                <div>{% trans "Case reference" %}</div>
+                <div>{% trans "Emergency phone" %}</div>
+                <div>{% trans "Doctor" %}</div>
+                <div>{% trans "Medical proof image" %}</div>
+                <div>{% trans "Action" %}</div>
+            </div>
+            {% for item in verifications %}
+                <div class="table-row">
+                    <div>{{ item.user.email }}</div>
+                    <div>{{ item.hospital_location.name }} · {{ item.hospital_location.city }}</div>
+                    <div>{{ item.get_patient_relationship_display }}</div>
+                    <div>{{ item.case_reference }}</div>
+                    <div>{{ item.emergency_phone }}</div>
+                    <div>{{ item.doctor_name }}</div>
+                    <div>
+                        <a class="nrc-doc-link" href="{{ item.proof_front_image.url }}" target="_blank" rel="noopener" title="{% trans 'Open medical proof image' %}">
+                            <img class="nrc-doc-thumb" src="{{ item.proof_front_image.url }}" alt="{% trans 'Medical proof image' %}" loading="lazy" />
+                        </a>
+                    </div>
+                    <div class="actions verification-actions">
+                        <form method="post" class="verify-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="verification_id" value="{{ item.id }}" />
+                            <button class="btn btn-primary" type="submit" name="action" value="verify">{% trans "Verify" %}</button>
+                        </form>
+                        <form method="post" class="cancel-form" data-confirm="{% trans 'Cancel this requester verification request?' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="verification_id" value="{{ item.id }}" />
+                            <select class="reject-reason-select" name="reject_reason_code" required>
+                                {% for code, label in reject_reasons.items %}
+                                    <option value="{{ code }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-outline" type="submit" name="action" value="cancel">{% trans "Cancel" %}</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">{% trans "No pending requester verifications." %}</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>{% trans "Check your email" %}</h2>
+    <p class="muted">{% trans "We sent a verification link to your email address. Please open it to activate your account." %}</p>
+    <a class="btn btn-outline" href="{% url 'login' %}">{% trans "Back to login" %}</a>
+</section>
+{% endblock %}
